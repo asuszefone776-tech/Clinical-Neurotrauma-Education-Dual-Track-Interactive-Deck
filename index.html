@@ -1,0 +1,3025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>Sports-Related Concussion (SRC) Evaluation — Dual-Track Clinical Slide Deck</title>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@300..900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Fonts */
+      --font-headline: 'Figtree', sans-serif;
+      --font-body: 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Figtree', sans-serif;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Semantic */
+      --positive: var(--tertiary);
+      --warning: var(--data-3);
+      --focus: var(--primary);
+
+      /* Type scale */
+      --display-size: clamp(2rem, 1.35rem + 2.4vw, 3rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.25vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.15vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Derived tints */
+      --tint-tertiary: color-mix(in srgb, var(--tertiary) 14%, var(--background));
+      --tint-error: color-mix(in srgb, var(--error) 10%, var(--background));
+      --tint-warning: color-mix(in srgb, var(--warning) 14%, var(--background));
+      --tint-indigo: color-mix(in srgb, var(--data-4) 12%, var(--background));
+      --primary-hover: color-mix(in srgb, var(--primary) 86%, var(--on-surface));
+      --focus-ring: color-mix(in srgb, var(--focus) 28%, transparent);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .deck-container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg) var(--space-2xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .deck-container * { min-width: 0; }
+
+    /* Header */
+    .deck-header {
+      background: var(--background);
+      border-bottom: var(--card-border);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .deck-header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .deck-title-sm {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.015em;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+      line-height: 1.2;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+    }
+    .btn-secondary {
+      background-color: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container-low);
+    }
+    .btn-ghost {
+      background-color: var(--background);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background-color: var(--surface-container-low);
+    }
+    .btn-danger-ghost {
+      background-color: var(--background);
+      color: var(--error);
+      border-color: var(--outline-variant);
+    }
+    .btn-danger-ghost:hover:not(:disabled) {
+      background-color: var(--tint-error);
+    }
+
+    /* Track Navigation & Slide Rail */
+    .nav-bar-panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      box-shadow: var(--card-lift);
+    }
+    .nav-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .track-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .track-tab {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .track-tab:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .track-tab[aria-pressed="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: inset 0 -3px 0 var(--primary);
+      border-color: var(--primary);
+    }
+
+    .progress-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+      width: 8%;
+    }
+
+    .slide-pills-rail {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .slide-pill {
+      min-height: 36px;
+      min-width: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .slide-pill:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .slide-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .slide-pill.is-visited:not(.is-active) {
+      background: var(--tint-tertiary);
+      color: var(--secondary);
+      border-color: var(--tertiary);
+    }
+    .slide-pill.is-hidden-by-track {
+      display: none;
+    }
+
+    /* Slide Index Drawer */
+    .slide-index-drawer {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: none;
+      gap: var(--space-lg);
+    }
+    .slide-index-drawer.is-open {
+      display: grid;
+      animation: fadeSlideUp var(--dur-short) var(--ease-out);
+    }
+    .index-track-group {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .index-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .index-item {
+      text-align: left;
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .index-item:hover { background: var(--surface-container); }
+    .index-item.is-active {
+      border-left-color: var(--primary);
+      background: var(--primary-container);
+    }
+    .index-item-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .index-item-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+
+    /* Slide Stage */
+    .slide-stage {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--card-lift);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-xl);
+    }
+
+    .slide {
+      display: none;
+      gap: var(--space-lg);
+    }
+    .slide.is-active {
+      display: grid;
+      animation: fadeSlideUp var(--dur-short) var(--ease-out);
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typography */
+    .slide-header-block {
+      display: grid;
+      gap: var(--space-sm);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-lg);
+    }
+    .slide-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .title-display {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      letter-spacing: -0.015em;
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .title-slide {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.015em;
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .lede {
+      font-size: 1.1em;
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+    }
+    p { margin: 0; max-width: 68ch; }
+
+    /* Chips */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--tint-tertiary);
+      color: var(--secondary);
+      line-height: 1.2;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="alert"] {
+      background: var(--tint-error);
+      color: var(--error);
+    }
+    .chip[data-status="watch"] {
+      background: var(--tint-warning);
+      color: var(--on-surface);
+    }
+    .chip[data-status="neutral"] {
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+    }
+
+    /* Status Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .asymmetric-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+    .status-card[data-status="watch"] { border-left-color: var(--warning); }
+    .status-card[data-status="indigo"] { border-left-color: var(--data-4); }
+
+    .wash-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .callout {
+      background: var(--primary-container);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-primary-container);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .callout[data-status="alert"] {
+      background: var(--tint-error);
+      border-left-color: var(--error);
+      color: var(--error);
+    }
+    .callout[data-status="ok"] {
+      background: var(--tint-tertiary);
+      border-left-color: var(--tertiary);
+      color: var(--secondary);
+    }
+
+    .key-figure-value {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.35rem);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .key-figure-caption {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    /* Interactive Stepper Buttons / Selector Lists */
+    .step-selector-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .step-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .step-btn:hover { background: var(--surface-container-low); }
+    .step-btn[aria-selected="true"],
+    .step-btn.is-selected {
+      background: var(--primary-container);
+      border-left-color: var(--primary);
+      box-shadow: var(--card-lift);
+    }
+    .step-badge {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .step-btn[aria-selected="true"] .step-badge,
+    .step-btn.is-selected .step-badge {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Domain Chips Grid */
+    .domain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .domain-btn {
+      text-align: left;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .domain-btn:hover { background: var(--surface-container-low); }
+    .domain-btn[aria-pressed="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: inset 4px 0 0 var(--primary);
+    }
+
+    /* Checkboxes & Toggle Pills for Decision Tools */
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .check-option {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .check-option:hover { background: var(--surface-container-low); }
+    .check-option input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      background: var(--background);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    th {
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      font-size: 0.95rem;
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Form Controls */
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .range-row {
+      display: flex;
+      align-items: end;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    input[type="range"] {
+      flex: 1;
+      min-width: 160px;
+      accent-color: var(--primary);
+      height: 44px;
+      cursor: pointer;
+    }
+    input[type="number"] {
+      width: 96px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+    }
+
+    /* Case Study & Quiz Options */
+    .quiz-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .option-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container-low);
+    }
+    .option-btn.is-correct {
+      background: var(--tint-tertiary);
+      border-color: var(--tertiary);
+      box-shadow: inset 4px 0 0 var(--tertiary);
+    }
+    .option-btn.is-wrong {
+      background: var(--tint-error);
+      border-color: var(--error);
+      box-shadow: inset 4px 0 0 var(--error);
+    }
+    .option-letter {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .feedback-box {
+      display: none;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: var(--status-bar-width) solid var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 0.975rem;
+      line-height: 1.55;
+    }
+    .feedback-box.is-visible { display: grid; gap: var(--space-xs); }
+    .feedback-box.is-ok {
+      background: var(--tint-tertiary);
+      border-left-color: var(--tertiary);
+      color: var(--secondary);
+    }
+    .feedback-box.is-alert {
+      background: var(--tint-error);
+      border-left-color: var(--error);
+      color: var(--error);
+    }
+
+    /* SVG Visualizations */
+    .svg-frame {
+      width: 100%;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .svg-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .range-band {
+      fill: var(--tertiary);
+      fill-opacity: 0.12;
+      stroke: none;
+    }
+    .range-band-alert {
+      fill: var(--error);
+      fill-opacity: 0.10;
+      stroke: none;
+    }
+
+    /* Slide Footer Controls */
+    .slide-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-top: var(--card-border);
+      padding-top: var(--space-lg);
+    }
+
+    /* Source Credit Footer */
+    .sources-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      line-height: 1.5;
+    }
+
+    .list-clean {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Responsive container & media rules */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 480px) {
+      .asymmetric-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 820px) {
+      .asymmetric-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .deck-container { padding: var(--space-sm); gap: var(--space-md); }
+      .slide-stage { padding: var(--space-md); }
+      .nav-bar-panel { padding: var(--space-md); }
+      .deck-header { padding: var(--space-md); }
+      .header-actions { width: 100%; justify-content: flex-start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="deck-header">
+      <div class="deck-header-inner">
+        <div class="brand-block">
+          <p class="kicker">Clinical Neurotrauma Education · Dual-Track Interactive Deck</p>
+          <h1 class="deck-title-sm">Sports-Related Concussion (SRC) Evaluation</h1>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn btn-ghost" id="btn-toggle-index" onclick="toggleSlideIndex()" aria-expanded="false">
+            <i data-lucide="layout-grid" width="18" height="18" aria-hidden="true"></i>
+            <span>Slide Map</span>
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="exportSummary()">
+            <i data-lucide="download" width="18" height="18" aria-hidden="true"></i>
+            <span>Export Notes</span>
+          </button>
+          <button type="button" class="btn btn-danger-ghost" id="btn-reset-all" onclick="handleResetProgress(this)">
+            <i data-lucide="rotate-ccw" width="18" height="18" aria-hidden="true"></i>
+            <span>Reset Progress</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="deck-container">
+      <!-- Non-Linear Navigation & Track Control Panel -->
+      <nav class="nav-bar-panel" aria-label="Slide and track navigation">
+        <div class="nav-top-row">
+          <div class="track-tabs" role="group" aria-label="Learning track selector">
+            <button type="button" class="track-tab" data-track="all" aria-pressed="true" onclick="setTrackFilter('all')">
+              <span>All Modules (13)</span>
+            </button>
+            <button type="button" class="track-tab" data-track="academic" aria-pressed="false" onclick="setTrackFilter('academic')">
+              <span>1. Academic (Pre-Clinical)</span>
+            </button>
+            <button type="button" class="track-tab" data-track="professional" aria-pressed="false" onclick="setTrackFilter('professional')">
+              <span>2. Professional (Clinical / Interns)</span>
+            </button>
+          </div>
+          <div class="progress-meta">
+            <span class="chip" data-status="info" id="slide-counter-badge">Slide 1 of 13</span>
+            <span class="chip" data-status="neutral" id="quiz-score-badge">Quiz: 0 / 7</span>
+          </div>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="deck-progress-fill"></div>
+        </div>
+
+        <div class="slide-pills-rail" id="slide-pills-rail" role="tablist" aria-label="Jump to slide">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Non-Linear Slide Index Drawer -->
+        <div class="slide-index-drawer" id="slide-index-drawer">
+          <div class="index-track-group">
+            <p class="kicker">Gateway</p>
+            <div class="index-grid" id="index-group-gateway"></div>
+          </div>
+          <div class="index-track-group">
+            <p class="kicker">Track 1 · Academic (Pre-Clinical Sciences &amp; Epidemiology)</p>
+            <div class="index-grid" id="index-group-academic"></div>
+          </div>
+          <div class="index-track-group">
+            <p class="kicker">Track 2 · Professional (Sideline, Clinic &amp; Return-to-Play)</p>
+            <div class="index-grid" id="index-group-professional"></div>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Main Slide Stage -->
+      <main class="slide-stage card-wrapper" id="slide-stage">
+
+        <!-- SLIDE 1: GATEWAY -->
+        <section class="slide is-active" data-slide="0" data-track="gateway" data-title="Overview &amp; Learning Tracks">
+          <div class="slide-header-block">
+            <div class="slide-meta-row">
+              <span class="chip" data-status="info">Slide 01 · Dual-Track Gateway</span>
+              <span class="chip">Amsterdam 2022 Consensus &amp; Clinical Evidence</span>
+            </div>
+            <h2 class="title-display">Sports-Related Concussion Evaluation</h2>
+            <p class="lede">
+              A concussion is a trauma-induced disturbance of brain function—typically without structural abnormalities on standard CT or MRI—requiring systematic recognition, sideline triage, domain-based clinical testing, and graduated return-to-sport progression.
+            </p>
+          </div>
+
+          <div class="card-grid">
+            <div class="status-card" data-status="watch">
+              <span class="kicker">Unrecognized Burden</span>
+              <span class="key-figure-value">~90%</span>
+              <span class="key-figure-caption">of sports concussions occur without loss of consciousness and are frequently unrecognized.</span>
+            </div>
+            <div class="status-card">
+              <span class="kicker">Injury Proportion</span>
+              <span class="key-figure-value">1 / 3</span>
+              <span class="key-figure-caption">of all traumatic brain injuries are sports-related (up to 3.8 million annually in US estimates).</span>
+            </div>
+            <div class="status-card" data-status="ok">
+              <span class="kicker">Typical Recovery</span>
+              <span class="key-figure-value">12.8 days</span>
+              <span class="key-figure-caption">median return-to-play in collegiate athletes; 9% remain symptomatic past 28 days.</span>
+            </div>
+            <div class="status-card" data-status="alert">
+              <span class="kicker">Absolute Rule</span>
+              <span class="key-figure-value">0%</span>
+              <span class="key-figure-caption">same-day return to play permitted once concussion is suspected or diagnosed (Grade 1C).</span>
+            </div>
+          </div>
+
+          <div class="two-col-grid">
+            <div class="wash-panel">
+              <div class="slide-meta-row">
+                <span class="chip" data-status="info">Track 1 · Slides 02–07</span>
+              </div>
+              <h3 class="subhead">Academic Track (Pre-Clinical)</h3>
+              <p>Mechanistic foundations, cellular energy crisis, domain taxonomy, neuroimaging decision rules, community epidemiology from Medan, Indonesia, and chronic sequelae.</p>
+              <ul class="list-clean">
+                <li>Neurometabolic cascade (K⁺ efflux, Na⁺/Ca²⁺ influx, hyperglycolysis, CBF mismatch)</li>
+                <li>8 clinical symptom domains &amp; SCOAT6 subtypes</li>
+                <li>Canadian CT Head Rule (CCHR) &amp; New Orleans Criteria (NOC)</li>
+                <li>Medan community athlete data (impact frequency, non-disclosure, DASS-21)</li>
+                <li>Long-term sequelae (PCS, SIS, CTE) &amp; Pre-Clinical Case Lab</li>
+              </ul>
+              <div>
+                <button type="button" class="btn btn-primary" onclick="enterTrack('academic', 1)">Start Academic Track</button>
+              </div>
+            </div>
+
+            <div class="wash-panel">
+              <div class="slide-meta-row">
+                <span class="chip">Track 2 · Slides 08–13</span>
+              </div>
+              <h3 class="subhead">Professional Track (Clinical / Interns)</h3>
+              <p>Actionable bedside and sideline workflows: rapid red-flag exclusion, standardized neuro-vestibular screening, active rehabilitation, and safe return-to-play clearance.</p>
+              <ul class="list-clean">
+                <li>Sideline triage, ED transfer red flags &amp; overnight monitoring rules</li>
+                <li>Maddocks questions, SCAT6/SAC &amp; exertional provocation trial</li>
+                <li>VOMS (90% accuracy) &amp; mBESS balance error scoring</li>
+                <li>Early sub-symptom threshold aerobic exercise &amp; ANS recovery</li>
+                <li>Return-to-Learn, 6-stage Return-to-Play, retirement &amp; Clinical Case Lab</li>
+              </ul>
+              <div>
+                <button type="button" class="btn btn-primary" onclick="enterTrack('professional', 7)">Start Professional Track</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 2: TRACK 1.1 NEUROMETABOLIC CASCADE -->
+        <section class="slide" data-slide="1" data-track="academic" data-title="Neurometabolic Cascade">
+          <div class="slide-header-block">
+            <div class="slide-meta-row">
+              <span class="chip" data-status="info">Slide 02 · Track 1: Academic</span>
+              <span class="chip" data-status="neutral">Pathophysiology</span>
+            </div>
+            <h2 class="title-slide">Rotational shear triggers an acute neurometabolic energy crisis</h2>
+            <p class="lede">
+              Concussion arises from direct impact or impulsive rotational acceleration transmitting shear strain to axons. Acute clinical deficits reflect functional suppression and a cellular supply–demand mismatch rather than gross structural tearing.
+            </p>
+          </div>
+
+          <div class="asymmetric-grid">
+            <div class="svg-frame">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+                <h3 class="subhead" id="cascade-chart-title">Cellular Energy Demand vs. Cerebral Blood Flow Supply</h3>
+                <span class="chip" data-status="alert" id="cascade-phase-chip">Phase 1 Active</span>
+              </div>
+              <svg viewBox="0 0 640 310" role="img" aria-labelledby="cascade-chart-title">
+                <defs>
+                  <clipPath id="cascade-clip"><rect x="60" y="25" width="550" height="225"></rect></clipPath>
+                </defs>
+                <!-- Gridlines -->
+                <line x1="60" y1="70" x2="610" y2="70" stroke="var(--outline-variant)" stroke-width="1"></line>
+                <line x1="60" y1="135" x2="610" y2="135" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="5 4"></line>
+                <line x1="60" y1="205" x2="610" y2="205" stroke="var(--outline-variant)" stroke-width="1"></line>
+                <line x1="60" y1="250" x2="610" y2="250" stroke="var(--outline)" stroke-width="1.5"></line>
+                <line x1="60" y1="25" x2="60" y2="250" stroke="var(--outline)" stroke-width="1.5"></line>
+
+                <!-- Baseline label -->
+                <text x="68" y="128" fill="var(--on-surface-variant)" font-family="Figtree, sans-serif" font-size="11" font-weight="600">Pre-Injury Homeostasis Baseline (100%)</text>
+
+                <!-- Mismatch shaded zone -->
+                <path d="M 110 135 C 160 45, 230 50, 310 115 L 490 155 C 390 215, 250 220, 155 190 Z" class="range-band-alert"></path>
+                <text x="235" y="155" fill="var(--error)" font-family="Figtree, sans-serif" font-size="11" font-weight="700">Supply–Demand Mismatch</text>
+
+                <!-- Active phase highlight band -->
+                <rect id="cascade-highlight-band" x="65" y="25" width="120" height="225" fill="var(--primary)" fill-opacity="0.09"></rect>
+
+                <!-- Hyperglycolysis / ATP Demand curve -->
+                <path d="M 60 135 L 95 135 C 125 45, 195 38, 255 95 C 315 155, 420 190, 595 142" fill="none" stroke="var(--error)" stroke-width="3" stroke-linecap="round"></path>
+                <!-- K+ efflux spike -->
+                <path d="M 60 135 L 90 135 C 105 32, 130 35, 165 135 L 595 135" fill="none" stroke="var(--warning)" stroke-width="2.5" stroke-dasharray="4 3"></path>
+                <!-- Cerebral Blood Flow (CBF) curve -->
+                <path d="M 60 135 L 100 135 C 145 195, 225 225, 330 205 C 430 185, 520 155, 595 138" fill="none" stroke="var(--primary)" stroke-width="3" stroke-linecap="round"></path>
+
+                <!-- Curve Direct Labels -->
+                <text x="172" y="42" fill="var(--warning)" font-family="Figtree, sans-serif" font-size="11" font-weight="700">K⁺ Efflux / Glutamate</text>
+                <text x="242" y="82" fill="var(--error)" font-family="Figtree, sans-serif" font-size="11" font-weight="700">Hyperglycolysis (ATP Demand)</text>
+                <text x="275" y="228" fill="var(--primary)" font-family="Figtree, sans-serif" font-size="11" font-weight="700">Decreased Cerebral Blood Flow (CBF)</text>
+
+                <!-- X-axis labels -->
+                <text x="95" y="272" fill="var(--on-surface-variant)" font-family="Figtree, sans-serif" font-size="11" font-weight="600" text-anchor="middle">Impact (0h)</text>
+                <text x="215" y="272" fill="var(--on-surface-variant)" font-family="Figtree, sans-serif" font-size="11" font-weight="600" text-anchor="middle">Minutes–Hours</text>
+                <text x="370" y="272" fill="var(--on-surface-variant)" font-family="Figtree, sans-serif" font-size="11" font-weight="600" text-anchor="middle">Days 1–7</text>
+                <text x="540" y="272" fill="var(--on-surface-variant)" font-family="Figtree, sans-serif" font-size="11" font-weight="600" text-anchor="middle">Weeks 2–4</text>
+              </svg>
+              <div class="callout" id="cascade-detail-box">
+                <strong id="cascade-detail-title">Phase 1: Axonal Shear &amp; Neuronal Depolarization</strong>
+                <span id="cascade-detail-text">Rotational acceleration shears axonal membranes, opening Na⁺/K⁺ channels. Massive K⁺ efflux and Na⁺/Ca²⁺ influx trigger calcium-dependent release of excitatory glutamate, causing spreading depression-like neuronal suppression.</span>
+              </div>
+            </div>
+
+            <div class="wash-panel">
+              <p class="kicker">Step Through the Cascade</p>
+              <div class="step-selector-list" role="tablist" aria-label="Neurometabolic cascade phases">
+                <button type="button" class="step-btn is-selected" role="tab" aria-selected="true" onclick="selectCascadePhase(0)">
+                  <span class="step-badge">1</span>
+                  <div>
+                    <strong>Depolarization &amp; Ion Flux</strong>
+                    <div class="key-figure-caption">K⁺ efflux, Na⁺/Ca²⁺ influx, glutamate surge</div>
+                  </div>
+                </button>
+                <button type="button" class="step-btn" role="tab" aria-selected="false" onclick="selectCascadePhase(1)">
+                  <span class="step-badge">2</span>
+                  <div>
+                    <strong>ATP Crisis &amp; Hyperglycolysis</strong>
+                    <div class="key-figure-caption">Pump overdrive, glucose burn, lactic acid</div>
+                  </div>
+                </button>
+                <button type="button" class="step-btn" role="tab" aria-selected="false" onclick="selectCascadePhase(2)">
+                  <span class="step-badge">3</span>
+                  <div>
+                    <strong>CBF Supply–Demand Mismatch</strong>
+                    <div class="key-figure-caption">Hypoperfusion lasting days to weeks</div>
+                  </div>
+                </button>
+                <button type="button" class="step-btn" role="tab" aria-selected="false" onclick="selectCascadePhase(3)">
+                  <span class="step-badge">4</span>
+                  <div>
+                    <strong>Window of Vulnerability</strong>
+                    <div class="key-figure-caption">Impact density (24–48h) lowers threshold</div>
+                  </div>
+                </button>
+              </div>
+              <div class="status-card" data-status="watch">
+                <span class="kicker">Methodological Note</span>
+                <span class="key-figure-caption">Much of the classic ionic cascade derives from fluid-percussion animal models; human SRC adds rotational shear forces across white-matter tracts.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 3: TRACK 1.2 8 CLINICAL SYMPTOM DOMAINS -->
+        <section class="slide" data-slide="2" data-track="academic" data-title="8 Clinical Symptom Domains">
+          <div class="slide-header-block">
+            <div class="slide-meta-row">
+              <span class="chip" data-status="info">Slide 03 · Track 1: Academic</span>
+              <span class="chip" data-status="neutral">SCOAT6 Multimodal Framework</span>
+            </div>
+            <h2 class="title-slide">Concussion spans 8 interconnected clinical domains</h2>
+            <p class="lede">
+              Symptoms may appear immediately or evolve over minutes to hours. High somatic scores predict provocation on VOMS, acute headache predicts cognitive impairment, and on-field dizziness strongly predicts protracted recovery.
+            </p>
+          </div>
+
+          <div class="domain-grid" role="group" aria-label="Clinical symptom domains">
+            <button type="button" class="domain-btn" aria-pressed="true" onclick="selectDomain(0)">
+              <span class="kicker">01 · Cognitive</span>
+              <strong>Memory &amp; Processing</strong>
+            </button>
+            <button type="button" class="domain-btn" aria-pressed="false" onclick="selectDomain(1)">
+              <span class="kicker">02 · Headache</span>
+              <strong>Migraine &amp; Tension</strong>
+            </button>
+            <button type="button" class="domain-btn" aria-pressed="false" onclick="selectDomain(2)">
+              <span class="kicker">03 · Ocular</span>
+              <strong>Vision &amp; Convergence</strong>
+            </button>
+            <button type="button" class="domain-btn" aria-pressed="false" onclick="selectDomain(3)">
+              <span class="kicker">04 · Vestibular</span>
+              <strong>Balance &amp; Gaze Stability</strong>
+            </button>
+            <button type="button" class="domain-btn" aria-pressed="false" onclick="selectDomain(4)">
+              <span class="kicker">05 · Mood</span>
+              <strong>Affective &amp; Emotional</strong>
+            </button>
+            <button type="button" class="domain-btn" aria-pressed="false" onclick="selectDomain(5)">
+              <span class="kicker">06 · Sleep</span>
+              <strong>Sleep-Wake Disruption</strong>
+            </button>
+            <button type="button" class="domain-btn" aria-pressed="false" onclick="selectDomain(6)">
+              <span class="kicker">07 · Autonomic</span>
+              <strong>Exercise Intolerance</strong>
+            </button>
+            <button type="button" class="domain-btn" aria-pressed="false" onclick="selectDomain(7)">
+              <span class="kicker">08 · Cervicogenic</span>
+              <strong>Neck &amp; Somatic Strain</strong>
+            </button>
+          </div>
+
+          <div class="asymmetric-grid">
+            <div class="status-card" id="domain-detail-card">
+              <div class="slide-meta-row">
+                <span class="chip" data-status="info" id="domain-chip">Domain 01 · Cognitive</span>
+              </div>
+              <h3 class="subhead" id="domain-title">Cognitive &amp; Amnestic Dysfunction</h3>
+              <p id="domain-symptoms">Mental fogginess, slowed reaction time, word-finding difficulty, poor concentration, and retrograde/anterograde amnesia.</p>
+              <div class="wash-panel" style="padding:var(--space-md);">
+                <strong>Clinical Pearl &amp; Management Focus</strong>
+                <span id="domain-pearl">Post-traumatic amnesia occurs in 2–30% of concussions (anterograde more common than retrograde; both together in ~11%). Look for repetitive questioning. Avoid leading questions that induce the "post-event information effect".</span>
+              </div>
+            </div>
+
+            <div class="wash-panel">
+              <p class="kicker">High-Yield Acute CARE Consortium Clusters</p>
+              <ul class="list-clean">
+                <li><strong>Amnesia distinction:</strong> Anterograde amnesia predicts more severe acute injury than isolated brief confusion.</li>
+                <li><strong>Comorbidity overlap:</strong> Concussion symptoms mimic primary migraine, depression, anxiety, ADHD, and burnout/overtraining—establishing acute change from baseline is critical.</li>
+                <li><strong>ANS disruption:</strong> Sympathetic–parasympathetic imbalance causes altered heart rate/blood pressure regulation and exercise intolerance, directly responsive to graduated sub-symptom aerobic training.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 4: TRACK 1.3 NEUROIMAGING DECISION RULES -->
+        <section class="slide" data-slide="3" data-track="academic" data-title="Neuroimaging Decision Rules">
+          <div class="slide-header-block">
+            <div class="slide-meta-row">
+              <span class="chip" data-status="info">Slide 04 · Track 1: Academic</span>
+              <span class="chip" data-status="neutral">CCHR · NOC · NICE</span>
+            </div>
+            <h2 class="title-slide">Rule out structural hemorrhage selectively with CCHR &amp; New Orleans Criteria</h2>
+            <p class="lede">
+              Uncomplicated concussion (GCS 13–15 at ~30 minutes) shows no abnormality on standard CT or MRI. Clinical decision rules prioritize sensitivity to detect clinically important intracranial injuries while avoiding unnecessary radiation.
+            </p>
+          </div>
+
+          <div class="wash-panel">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md);">
+              <div>
+                <p class="kicker">Interactive Clinical Imaging Evaluator</p>
+                <p>Select findings present in an adult mild TBI patient (GCS 13–15) to evaluate CT indication across CCHR and NOC.</p>
+              </div>
+              <button type="button" class="btn btn-ghost" onclick="clearImagingChecklist()">Clear Selections</button>
+            </div>
+
+            <div class="checklist-grid" id="imaging-checklist">
+              <label class="check-option">
+                <input type="checkbox" value="gcs_lt15_2h" onchange="evaluateImagingRules()">
+                <span><strong>GCS &lt; 15 at 2 hours</strong> post-injury (CCHR High Risk)</span>
+              </label>
+              <label class="check-option">
+                <input type="checkbox" value="skull_fx" onchange="evaluateImagingRules()">
+                <span><strong>Open/depressed or basal skull fracture</strong> signs (CCHR High Risk)</span>
+              </label>
+              <label class="check-option">
+                <input type="checkbox" value="vomit_2" onchange="evaluateImagingRules()">
+                <span><strong>Vomiting ≥ 2 episodes</strong> (CCHR High Risk / NOC / NICE)</span>
+              </label>
+              <label class="check-option">
+                <input type="checkbox" value="age_65" onchange="evaluateImagingRules()">
+                <span><strong>Age ≥ 65 years</strong> (CCHR High Risk; NOC uses &gt;60 yrs)</span>
+              </label>
+              <label class="check-option">
+                <input type="checkbox" value="amnesia_30" onchange="evaluateImagingRules()">
+                <span><strong>Retrograde amnesia &gt; 30 minutes</strong> before impact (CCHR Medium Risk)</span>
+              </label>
+              <label class="check-option">
+                <input type="checkbox" value="dangerous_mech" onchange="evaluateImagingRules()">
+                <span><strong>Dangerous mechanism</strong> (pedestrian struck, ejected, fall &gt;3 ft / 5 stairs)</span>
+              </label>
+              <label class="check-option">
+                <input type="checkbox" value="noc_intox_clavicle" onchange="evaluateImagingRules()">
+                <span><strong>Headache / intoxication / trauma above clavicles</strong> with GCS 15 + LOC (NOC)</span>
+              </label>
+              <label class="check-option">
+                <input type="checkbox" value="focal_coag_seizure" onchange="evaluateImagingRules()">
+                <span><strong>Focal neurologic deficit, coagulopathy, or seizure</strong> (NICE / NEXUS II)</span>
+              </label>
+            </div>
+
+            <div class="status-card" id="imaging-verdict-card" data-status="ok">
+              <div class="slide-meta-row">
+                <span class="chip" id="imaging-verdict-chip">No High/Medium CT Triggers Selected</span>
+              </div>
+              <h3 class="subhead" id="imaging-verdict-title">Non-contrast Head CT Not Immediately Indicated by Selected Criteria</h3>
+              <p id="imaging-verdict-text">In an alert patient (GCS 15) with no risk factors above, observation and concussion evaluation are appropriate. Select any clinical finding above to test rule triggers.</p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Decision Rule</th>
+                  <th>Target Population</th>
+                  <th>Key Triggers &amp; Clinical Emphasis</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Canadian CT Head Rule (CCHR)</strong></td>
+                  <td>GCS 13–15 with witnessed LOC, amnesia, or disorientation</td>
+                  <td>5 High-Risk (neurosurgical) + 2 Medium-Risk (&gt;30 min retrograde amnesia, dangerous mechanism).</td>
+                </tr>
+                <tr>
+                  <td><strong>New Orleans Criteria (NOC)</strong></td>
+                  <td>GCS 15 with LOC or post-traumatic amnesia</td>
+                  <td>Headache, vomiting, age &gt;60, drug/alcohol intoxication, short-term memory deficit, supraclavicular trauma, seizure (endorsed by ACEP).</td>
+                </tr>
+                <tr>
+                  <td><strong>NICE &amp; NEXUS II</strong></td>
+                  <td>Broad adult minor head trauma</td>
+                  <td>Adds coagulopathy, focal neurologic deficit, post-traumatic seizures, GCS 14; CTA head/neck if non-contrast suggests vascular injury.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SLIDE 5: TRACK 1.4 MEDAN COMMUNITY ATHLETE STUDY -->
+        <section class="slide" data-slide="4" data-track="academic" data-title="Medan Community Athlete Study">
+          <div class="slide-header-block">
+            <div class="slide-meta-row">
+              <span class="chip" data-status="info">Slide 05 · Track 1: Academic</span>
+              <span class="chip" data-status="watch">Local Empirical Evidence · Medan, Indonesia (n = 102)</span>
+            </div>
+            <h2 class="title-slide">Community athletes show high combat impact exposure, under-recognition, and distress-linked somatic symptoms</h2>
+            <p class="lede">
+              Two cross-sectional studies of 102 young community athletes (aged 18–24; 45 team contact, 34 combat, 23 non-contact) without recent (&lt;3 mo) symptomatic impacts examined training exposure, lifetime head injury (OSU TBI-ID), psychological distress (DASS-21), and somatic–sensory complaints.
+            </p>
+          </div>
+
+          <div class="card-grid">
+            <div class="status-card" data-status="watch">
+              <span class="kicker">Routine Session Impacts</span>
+              <span class="key-figure-value">88.2%</span>
+              <span class="key-figure-caption">of combat athletes reported ≥1 head impact/session (median 4, IQR 2–10) vs. 42.2% team contact and 0% non-contact.</span>
+            </div>
+            <div class="status-card" data-status="alert">
+              <span class="kicker">Lifetime Head Injury</span>
+              <span class="key-figure-value">31.4%</span>
+              <span class="key-figure-caption">32/102 recalled 43 lifetime head injury events; 18.6% (19 athletes) had altered consciousness—mostly outside medical care.</span>
+            </div>
+            <div class="status-card">
+              <span class="kicker">DASS-21 Distress Slope</span>
+              <span class="key-figure-value">+1.80 pts</span>
+              <span class="key-figure-caption">higher somatic–sensory score (95% CI 1.17–2.43) per 10-point DASS-21 rise, adjusted for age, sex &amp; injury history.</span>
+            </div>
+            <div class="status-card" data-status="ok">
+              <span class="kicker">Injury History Difference</span>
+              <span class="key-figure-value">+0.26 pts</span>
+              <span class="key-figure-caption">adjusted somatic difference by injury history (95% CI −2.08 to 2.60) after controlling for distress (not significant).</span>
+            </div>
+          </div>
+
+          <div class="wash-panel">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+              <h3 class="subhead" id="medan-viz-title">Exposure vs. Lifetime Injury Events Across Sport Groups</h3>
+              <div class="track-tabs" role="group" aria-label="Medan study chart switch">
+                <button type="button" class="track-tab" id="medan-btn-exposure" aria-pressed="true" onclick="setMedanView('exposure')">Exposure &amp; Non-Disclosure</button>
+                <button type="button" class="track-tab" id="medan-btn-dass" aria-pressed="false" onclick="setMedanView('dass')">DASS-21 Correlations (ρ)</button>
+              </div>
+            </div>
+
+            <!-- View 1: Exposure & Lifetime Injury SVG -->
+            <div id="medan-view-exposure" class="svg-frame">
+              <svg viewBox="0 0 680 260" role="img" aria-label="Grouped bar chart comparing typical session head impact prevalence and lifetime head injury prevalence across non-contact, team contact, and combat sports">
+                <!-- Horizontal gridlines -->
+                <line x1="70" y1="40" x2="640" y2="40" stroke="var(--outline-variant)" stroke-width="1"></line>
+                <line x1="70" y1="85" x2="640" y2="85" stroke="var(--outline-variant)" stroke-width="1"></line>
+                <line x1="70" y1="130" x2="640" y2="130" stroke="var(--outline-variant)" stroke-width="1"></line>
+                <line x1="70" y1="175" x2="640" y2="175" stroke="var(--outline-variant)" stroke-width="1"></line>
+                <line x1="70" y1="220" x2="640" y2="220" stroke="var(--outline)" stroke-width="1.5"></line>
+                <!-- Y-axis ticks -->
+                <text x="60" y="44" fill="var(--on-surface-variant)" font-family="Figtree, sans-serif" font-size="11" text-anchor="end">100%</text>
+                <text x="60" y="89" fill="var(--on-surface-variant)" font-family="Figtree, sans-serif" font-size="11" text-anchor="end">75%</text>
+                <text x="60" y="134" fill="var(--on-surface-variant)" font-family="Figtree, sans-serif" font-size="11" text-anchor="end">50%</text>
+                <text x="60" y="179" fill="var(--on-surface-variant)" font-family="Figtree, sans-serif" font-size="11" text-anchor="end">25%</text>
+                <text x="60" y="224" fill="var(--on-surface-variant)" font-family="Figtree, sans-serif" font-size="11" text-anchor="end">0%</text>
+
+                <!-- Non-contact (n=23): 0.0% session, 26.1% lifetime -->
+                <rect x="115" y="218" width="52" height="2" rx="2" fill="var(--data-1)"></rect>
+                <text x="141" y="212" fill="var(--on-surface)" font-family="Figtree, sans-serif" font-size="11" font-weight="700" text-anchor="middle">0.0%</text>
+                <rect x="175" y="173" width="52" height="47" rx="3" fill="var(--data-3)"></rect>
+                <text x="201" y="167" fill="var(--on-surface)" font-family="Figtree, sans-serif" font-size="11" font-weight="700" text-anchor="middle">26.1%</text>
+                <text x="171" y="242" fill="var(--on-surface)" font-family="Figtree, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Non-Contact (n=23)</text>
+
+                <!-- Team Contact (n=45): 42.2% session, 26.7% lifetime -->
+                <rect x="295" y="144" width="52" height="76" rx="3" fill="var(--data-1)"></rect>
+                <text x="321" y="138" fill="var(--on-surface)" font-family="Figtree, sans-serif" font-size="11" font-weight="700" text-anchor="middle">42.2%</text>
+                <rect x="355" y="172" width="52" height="48" rx="3" fill="var(--data-3)"></rect>
+                <text x="381" y="166" fill="var(--on-surface)" font-family="Figtree, sans-serif" font-size="11" font-weight="700" text-anchor="middle">26.7%</text>
+                <text x="351" y="242" fill="var(--on-surface)" font-family="Figtree, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Team Contact (n=45)</text>
+
+                <!-- Combat Sports (n=34): 88.2% session, 41.2% lifetime -->
+                <rect x="475" y="61" width="52" height="159" rx="3" fill="var(--data-1)"></rect>
+                <text x="501" y="55" fill="var(--on-surface)" font-family="Figtree, sans-serif" font-size="11" font-weight="700" text-anchor="middle">88.2%</text>
+                <rect x="535" y="146" width="52" height="74" rx="3" fill="var(--data-3)"></rect>
+                <text x="561" y="140" fill="var(--on-surface)" font-family="Figtree, sans-serif" font-size="11" font-weight="700" text-anchor="middle">41.2%</text>
+                <text x="531" y="242" fill="var(--on-surface)" font-family="Figtree, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Combat Sports (n=34)</text>
+
+                <!-- Legend -->
+                <rect x="90" y="12" width="14" height="14" rx="3" fill="var(--data-1)"></rect>
+                <text x="110" y="23" fill="var(--on-surface)" font-family="Figtree, sans-serif" font-size="11" font-weight="600">≥1 Head Impact / Typical Session</text>
+                <rect x="325" y="12" width="14" height="14" rx="3" fill="var(--data-3)"></rect>
+                <text x="345" y="23" fill="var(--on-surface)" font-family="Figtree, sans-serif" font-size="11" font-weight="600">Recalled Lifetime Head Injury (OSU TBI-ID)</text>
+              </svg>
+              <p class="key-figure-caption">
+                <strong>Key insight:</strong> Training impact counts and lifetime injury histories capture distinct neurotrauma dimensions. In combat sports, repeated blows become normalized ("clearing the fog"), leading athletes to under-recognize or not disclose transient neurologic symptoms; meanwhile, 26.1% of non-contact athletes still carried unrecorded lifetime head injury histories from prior sports or falls.
+              </p>
+            </div>
+
+            <!-- View 2: DASS-21 Item Correlations -->
+            <div id="medan-view-dass" class="svg-frame" style="display:none;">
+              <svg viewBox="0 0 680 290" role="img" aria-label="Horizontal bar chart of Spearman rank correlations between somatic-sensory symptoms and DASS-21 distress scores">
+                <line x1="210" y1="20" x2="210" y2="265" stroke="var(--outline)" stroke-width="1.5"></line>
+                <line x1="390" y1="20" x2="390" y2="265" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 3"></line>
+                <line x1="570" y1="20" x2="570" y2="265" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 3"></line>
+                <text x="210" y="282" fill="var(--on-surface-variant)" font-family="Figtree, sans-serif" font-size="11" text-anchor="middle">ρ = 0.00</text>
+                <text x="390" y="282" fill="var(--on-surface-variant)" font-family="Figtree, sans-serif" font-size="11" text-anchor="middle">ρ = 0.25</text>
+                <text x="570" y="282" fill="var(--on-surface-variant)" font-family="Figtree, sans-serif" font-size="11" text-anchor="middle">ρ = 0.50</text>
+
+                <!-- Bars: scale 720px per 1.00 rho => 0.50 = 360px -->
+                <text x="200" y="40" fill="var(--on-surface)" font-family="Figtree, sans-serif" font-size="11" font-weight="600" text-anchor="end">Sensitivity to light (35.3%)</text>
+                <rect x="210" y="28" width="338" height="16" rx="3" fill="var(--data-1)"></rect>
+                <text x="556" y="40" fill="var(--on-surface)" font-family="Figtree, sans-serif" font-size="11" font-weight="700">ρ = 0.47</text>
+
+                <text x="200" y="68" fill="var(--on-surface)" font-family="Figtree, sans-serif" font-size="11" font-weight="600" text-anchor="end">Sensitivity to noise (21.6%)</text>
+                <rect x="210" y="56" width="331" height="16" rx="3" fill="var(--data-1)"></rect>
+                <text x="549" y="68" fill="var(--on-surface)" font-family="Figtree, sans-serif" font-size="11" font-weight="700">ρ = 0.46</text>
+
+                <text x="200" y="96" fill="var(--on-surface)" font-family="Figtree, sans-serif" font-size="11" font-weight="600" text-anchor="end">Hearing difficulty (24.5%)</text>
+                <rect x="210" y="84" width="324" height="16" rx="3" fill="var(--data-1)"></rect>
+                <text x="542" y="96" fill="var(--on-surface)" font-family="Figtree, sans-serif" font-size="11" font-weight="700">ρ = 0.45</text>
+
+                <text x="200" y="124" fill="var(--on-surface)" font-family="Figtree, sans-serif" font-size="11" font-weight="600" text-anchor="end">Numbness / tingling (70.6%)</text>
+                <rect x="210" y="112" width="317" height="16" rx="3" fill="var(--data-2)"></rect>
+                <text x="535" y="124" fill="var(--on-surface)" font-family="Figtree, sans-serif" font-size="11" font-weight="700">ρ = 0.44</text>
+
+                <text x="200" y="152" fill="var(--on-surface)" font-family="Figtree, sans-serif" font-size="11" font-weight="600" text-anchor="end">Nausea (36.3%)</text>
+                <rect x="210" y="140" width="310" height="16" rx="3" fill="var(--data-2)"></rect>
+                <text x="528" y="152" fill="var(--on-surface)" font-family="Figtree, sans-serif" font-size="11" font-weight="700">ρ = 0.43</text>
+
+                <text x="200" y="180" fill="var(--on-surface)" font-family="Figtree, sans-serif" font-size="11" font-weight="600" text-anchor="end">Dizziness / Blurred vision (57.8% / 42.2%)</text>
+                <rect x="210" y="168" width="288" height="16" rx="3" fill="var(--data-4)"></rect>
+                <text x="506" y="180" fill="var(--on-surface)" font-family="Figtree, sans-serif" font-size="11" font-weight="700">ρ = 0.40</text>
+
+                <text x="200" y="208" fill="var(--on-surface)" font-family="Figtree, sans-serif" font-size="11" font-weight="600" text-anchor="end">Loss of balance (42.2%)</text>
+                <rect x="210" y="196" width="281" height="16" rx="3" fill="var(--data-4)"></rect>
+                <text x="499" y="208" fill="var(--on-surface)" font-family="Figtree, sans-serif" font-size="11" font-weight="700">ρ = 0.39</text>
+
+                <text x="200" y="236" fill="var(--on-surface)" font-family="Figtree, sans-serif" font-size="11" font-weight="600" text-anchor="end">Double vision / Poor coord. (14.7% / 49%)</text>
+                <rect x="210" y="224" width="209" height="16" rx="3" fill="var(--data-context)"></rect>
+                <text x="427" y="236" fill="var(--on-surface)" font-family="Figtree, sans-serif" font-size="11" font-weight="700">ρ = 0.26–0.29</text>
+              </svg>
+              <p class="key-figure-caption">
+                <strong>Key insight:</strong> Outside an acute or persisting post-injury course, 91.2% of community athletes endorsed at least one somatic–sensory complaint (and 65.6% with injury history vs. 42.9% without reported 3-month headache). Current DASS-21 psychological distress strongly tracks physical/sensory symptom scores—even after omitting cognitive/emotional items—warning clinicians against attributing nonspecific complaints solely to past head trauma.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 6: TRACK 1.5 LONG-TERM SEQUELAE -->
+        <section class="slide" data-slide="5" data-track="academic" data-title="Long-Term Sequelae (PCS, SIS, CTE)">
+          <div class="slide-header-block">
+            <div class="slide-meta-row">
+              <span class="chip" data-status="info">Slide 06 · Track 1: Academic</span>
+              <span class="chip" data-status="neutral">Prognosis &amp; Complications</span>
+            </div>
+            <h2 class="title-slide">Sequelae span persistent symptoms, catastrophic swelling, and chronic neurodegeneration</h2>
+            <p class="lede">
+              While most concussions resolve within 1 month, delayed recognition, premature return to contact, or repetitive impacts elevate the risk of prolonged or severe complications.
+            </p>
+          </div>
+
+          <div class="card-grid">
+            <div class="status-card" data-status="watch">
+              <div class="slide-meta-row"><span class="chip" data-status="watch">Subacute / Chronic</span></div>
+              <h3 class="subhead">Postconcussion Syndrome (PCS)</h3>
+              <p>Persisting symptoms (&gt;3 months) involving headache, dizziness, cognitive impairment, and prominent emotional distress. Reported in 29–90% depending on criteria.</p>
+              <ul class="list-clean">
+                <li><strong>Risk profile:</strong> Females and older patients appear more susceptible; initial injury severity does not reliably predict PCS.</li>
+                <li><strong>Workup:</strong> Brain MRI is warranted for persistent disabling symptoms to exclude structural lesions; treat symptomatically (headache, sleep, counseling) + reassure early.</li>
+              </ul>
+            </div>
+
+            <div class="status-card" data-status="alert">
+              <div class="slide-meta-row"><span class="chip" data-status="alert">Acute Emergency</span></div>
+              <h3 class="subhead">Second Impact Syndrome (SIS)</h3>
+              <p>Massive, potentially fatal cerebral edema occurring when a second head impact strikes an athlete before complete recovery from a prior concussion.</p>
+              <ul class="list-clean">
+                <li><strong>Mechanism:</strong> Loss of cerebrovascular autoregulation during the metabolic vulnerability window.</li>
+                <li><strong>Prevention:</strong> Absolute prohibition of same-day return to play and strict avoidance of high-risk activities (cycling, skiing, contact) until fully recovered.</li>
+              </ul>
+            </div>
+
+            <div class="status-card" data-status="indigo">
+              <div class="slide-meta-row"><span class="chip" data-status="neutral">Post-Mortem Pathology</span></div>
+              <h3 class="subhead">Chronic Traumatic Encephalopathy (CTE)</h3>
+              <p>Neuropathologic changes observed post-mortem in individuals with repetitive head impacts over an athletic or military career (boxing, American football, blast exposure).</p>
+              <ul class="list-clean">
+                <li><strong>Associations:</strong> Hypothesized links to progressive mood, behavioral, cognitive, and somatic decline, dementia, or Parkinsonian features.</li>
+                <li><strong>Prevention:</strong> Limiting practice contact drills and sub-concussive blows lowers cumulative exposure.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="two-col-grid">
+            <div class="wash-panel">
+              <h3 class="subhead">Evidence-Backed Predictors of Prolonged Recovery</h3>
+              <ul class="list-clean">
+                <li><strong>Delayed removal / continued play:</strong> Prolongs recovery by <strong>3–5 days</strong> regardless of additional hits.</li>
+                <li><strong>Acute symptom load &amp; dizziness:</strong> Higher initial symptom severity, vestibular impairment, and subacute headache/depression.</li>
+                <li><strong>History:</strong> Pre-existing depression and multiple prior concussions; adolescents recover slower than young adults.</li>
+              </ul>
+            </div>
+            <div class="wash-panel">
+              <h3 class="subhead">Factors Shown NOT to Prolong Recovery</h3>
+              <ul class="list-clean">
+                <li><strong>ADHD / Learning disabilities:</strong> Large recent CARE cohort found no prolonged recovery (though ADHD increases SRC risk in contact/male athletes).</li>
+                <li><strong>Sex in collegiate cohorts:</strong> Females report higher symptom burden, but large prospective data (&gt;1,000 SRCs) show similar time to recovery and RTP.</li>
+                <li><strong>Environment:</strong> Altitude ≤2,500 m, on-field heat index, and early commercial air travel do not worsen recovery.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 7: TRACK 1.6 ACADEMIC CASE STUDIES & QUIZ -->
+        <section class="slide" data-slide="6" data-track="academic" data-title="Academic Case Lab &amp; Quiz">
+          <div class="slide-header-block">
+            <div class="slide-meta-row">
+              <span class="chip" data-status="info">Slide 07 · Track 1: Academic Assessment</span>
+              <span class="chip" data-status="neutral">Cases + 3-Question Quiz</span>
+            </div>
+            <h2 class="title-slide">Pre-Clinical Decision Lab &amp; Academic Knowledge Check</h2>
+            <p class="lede">
+              Apply neurometabolic pathophysiology, neuroimaging decision rules, and community epidemiology insights from Medan to clinical scenarios.
+            </p>
+          </div>
+
+          <!-- Case Study 1 -->
+          <div class="quiz-card">
+            <div class="slide-meta-row">
+              <span class="chip" data-status="info">Case Study 1 · Medan Community Combat Athlete</span>
+            </div>
+            <h3 class="subhead">21-year-old amateur Muay Thai athlete with 2-week photophobia, dizziness, and numbness/tingling</h3>
+            <p>He trains 3×/week averaging 6 head impacts per sparring session, but has had no acute symptomatic impact in the past 4 months. He recalls 2 prior unreported episodes of "seeing stars" over the past 3 years. His DASS-21 total score is 42 (elevated distress). Based on the Medan community athlete study, what is the best clinical interpretation?</p>
+            <div class="option-list" id="case-c1-options">
+              <button type="button" class="option-btn" onclick="answerItem('c1', 0)">
+                <span class="option-letter">A</span>
+                <span>Attribute his current somatic–sensory symptoms directly to the prior unreported head impacts and diagnose acute concussion.</span>
+              </button>
+              <button type="button" class="option-btn" onclick="answerItem('c1', 1)">
+                <span class="option-letter">B</span>
+                <span>Recognize that outside an acute post-injury course, somatic–sensory complaints correlate strongly with current psychological distress (DASS-21), while documenting his lifetime head injury history separately and addressing both mental health and impact exposure.</span>
+              </button>
+              <button type="button" class="option-btn" onclick="answerItem('c1', 2)">
+                <span class="option-letter">C</span>
+                <span>Order an urgent non-contrast head CT because numbness/tingling and dizziness always indicate delayed intracranial hemorrhage.</span>
+              </button>
+            </div>
+            <div class="feedback-box" id="feedback-c1"></div>
+          </div>
+
+          <!-- Case Study 2 -->
+          <div class="quiz-card">
+            <div class="slide-meta-row">
+              <span class="chip" data-status="watch">Case Study 2 · Emergency Neuroimaging Triage</span>
+            </div>
+            <h3 class="subhead">23-year-old soccer midfielder after head-to-head aerial collision</h3>
+            <p>She was briefly dazed without LOC. At 30 minutes, GCS is 15, cranial nerves III–VII are intact, and she has no focal deficits—but she cannot remember the 45 minutes prior to the collision and has vomited twice. What is the correct neuroimaging decision?</p>
+            <div class="option-list" id="case-c2-options">
+              <button type="button" class="option-btn" onclick="answerItem('c2', 0)">
+                <span class="option-letter">A</span>
+                <span>Defer CT imaging because GCS is 15 and there was no loss of consciousness.</span>
+              </button>
+              <button type="button" class="option-btn" onclick="answerItem('c2', 1)">
+                <span class="option-letter">B</span>
+                <span>Obtain a non-contrast head CT immediately: she meets both a CCHR High-Risk criterion (vomiting ≥2 episodes) and a Medium-Risk criterion (&gt;30 minutes retrograde amnesia).</span>
+              </button>
+              <button type="button" class="option-btn" onclick="answerItem('c2', 2)">
+                <span class="option-letter">C</span>
+                <span>Order a brain MRI first as the primary emergency tool for acute hemorrhage.</span>
+              </button>
+            </div>
+            <div class="feedback-box" id="feedback-c2"></div>
+          </div>
+
+          <!-- Academic Quiz Q1-Q3 -->
+          <div class="wash-panel">
+            <h3 class="subhead">Academic Track Multiple-Choice Quiz (Questions 1–3)</h3>
+            <div class="quiz-card">
+              <p><strong>Q1. During the neurometabolic cascade of concussion, why does local lactic acid accumulate while cerebral blood flow (CBF) decreases?</strong></p>
+              <div class="option-list" id="quiz-q1-options">
+                <button type="button" class="option-btn" onclick="answerItem('q1', 0)"><span class="option-letter">A</span><span>Hyperglycolysis accelerates to supply ATP for Na⁺/K⁺-ATPase pumps restoring ionic homeostasis during simultaneous hypoperfusion.</span></button>
+                <button type="button" class="option-btn" onclick="answerItem('q1', 1)"><span class="option-letter">B</span><span>Sudden arterial vasodilation floods neurons with excess oxygen, inhibiting mitochondrial respiration.</span></button>
+                <button type="button" class="option-btn" onclick="answerItem('q1', 2)"><span class="option-letter">C</span><span>Complete axonal transection blocks glucose transporters across the blood-brain barrier permanently.</span></button>
+              </div>
+              <div class="feedback-box" id="feedback-q1"></div>
+            </div>
+
+            <div class="quiz-card">
+              <p><strong>Q2. Which statement regarding sports-related concussion epidemiology and symptom timing is accurate?</strong></p>
+              <div class="option-list" id="quiz-q2-options">
+                <button type="button" class="option-btn" onclick="answerItem('q2', 0)"><span class="option-letter">A</span><span>Over 70% of sports concussions involve prolonged loss of consciousness.</span></button>
+                <button type="button" class="option-btn" onclick="answerItem('q2', 1)"><span class="option-letter">B</span><span>Approximately 90% of sports concussions occur without loss of consciousness, and delayed recognition with continued play prolongs recovery by 3–5 days.</span></button>
+                <button type="button" class="option-btn" onclick="answerItem('q2', 2)"><span class="option-letter">C</span><span>Retrograde amnesia is significantly more common than anterograde amnesia after mild TBI.</span></button>
+              </div>
+              <div class="feedback-box" id="feedback-q2"></div>
+            </div>
+
+            <div class="quiz-card">
+              <p><strong>Q3. In the Medan community athlete study (n = 102), each 10-point increase in DASS-21 psychological distress score was associated with what change on the 11-item somatic–sensory score?</strong></p>
+              <div class="option-list" id="quiz-q3-options">
+                <button type="button" class="option-btn" onclick="answerItem('q3', 0)"><span class="option-letter">A</span><span>No association after adjusting for age, sex, and injury history.</span></button>
+                <button type="button" class="option-btn" onclick="answerItem('q3', 1)"><span class="option-letter">B</span><span>A 1.80-point higher somatic–sensory score (95% CI 1.17–2.43), whereas lifetime head injury difference was small and imprecise (+0.26 after distress adjustment).</span></button>
+                <button type="button" class="option-btn" onclick="answerItem('q3', 2)"><span class="option-letter">C</span><span>A 10-point increase exclusively among combat sport athletes with altered consciousness.</span></button>
+              </div>
+              <div class="feedback-box" id="feedback-q3"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 8: TRACK 2.1 SIDELINE TRIAGE & RED FLAGS -->
+        <section class="slide" data-slide="7" data-track="professional" data-title="Sideline Triage &amp; Red Flags">
+          <div class="slide-header-block">
+            <div class="slide-meta-row">
+              <span class="chip">Slide 08 · Track 2: Professional</span>
+              <span class="chip" data-status="alert">Acute Triage Protocol</span>
+            </div>
+            <h2 class="title-slide">Rule out spinal and intracranial emergencies before starting a concussion screen</h2>
+            <p class="lede">
+              Sideline triage begins by distinguishing simple concussion from life-threatening trauma. Once cleared of red flags, move the athlete to a quiet space (locker room/tunnel) for a systematic ≥10-minute evaluation.
+            </p>
+          </div>
+
+          <div class="wash-panel">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md);">
+              <div>
+                <p class="kicker">Interactive Sideline Red-Flag Triage Simulator</p>
+                <p>Check any acute findings observed on-field to determine immediate disposition (ED ambulance vs. sideline screen).</p>
+              </div>
+              <button type="button" class="btn btn-ghost" onclick="clearTriageChecklist()">Reset Findings</button>
+            </div>
+
+            <div class="checklist-grid" id="triage-checklist">
+              <label class="check-option">
+                <input type="checkbox" value="loc_gt1" onchange="evaluateTriage()">
+                <span>Loss of consciousness <strong>&gt; 1 minute</strong></span>
+              </label>
+              <label class="check-option">
+                <input type="checkbox" value="cspine" onchange="evaluateTriage()">
+                <span>Neck pain, midline tenderness, or <strong>numbness/tingling/weakness</strong> (SCIWORA risk)</span>
+              </label>
+              <label class="check-option">
+                <input type="checkbox" value="seizure" onchange="evaluateTriage()">
+                <span><strong>Post-traumatic seizure</strong> or convulsion</span>
+              </label>
+              <label class="check-option">
+                <input type="checkbox" value="fracture" onchange="evaluateTriage()">
+                <span>Signs of <strong>skull fracture</strong> or high risk for intracranial bleed</span>
+              </label>
+              <label class="check-option">
+                <input type="checkbox" value="worsening" onchange="evaluateTriage()">
+                <span><strong>Significant acute worsening</strong> or focal neurologic deficit</span>
+              </label>
+              <label class="check-option">
+                <input type="checkbox" value="concussion_only" onchange="evaluateTriage()">
+                <span>Dazed, headache, brief confusion, or imbalance <strong>without red flags</strong></span>
+              </label>
+            </div>
+
+            <div class="callout" id="triage-verdict-box">
+              <strong id="triage-verdict-title">Select acute on-field findings above to generate triage action</strong>
+              <span id="triage-verdict-text">Remember: if concussion is even suspected ("when in doubt, sit them out"), no same-day return to play is allowed.</span>
+            </div>
+          </div>
+
+          <div class="two-col-grid">
+            <div class="status-card" data-status="ok">
+              <span class="kicker">Observation &amp; Sleep Rule</span>
+              <h3 class="subhead">First 6–8 Hours Monitoring</h3>
+              <p>A responsible adult should remain with the concussed athlete for the first <strong>6–8 hours</strong> to monitor for acute worsening. It is <strong>not necessary</strong> to wake the athlete every 2–3 hours throughout the night.</p>
+            </div>
+            <div class="status-card" data-status="alert">
+              <span class="kicker">Acute Pharmacology Safety</span>
+              <h3 class="subhead">Analgesia &amp; Contraindicated Drugs</h3>
+              <p>Acetaminophen is safe for acute headache (NSAIDs reasonable once structural bleed risk is negligible). <strong>Strictly avoid</strong> opioids, tramadol, muscle relaxants (cyclobenzaprine), benzodiazepines, alcohol, and illicit drugs—never mask symptoms to allow play.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 9: TRACK 2.2 MADDOCKS, SCAT6 & SAC -->
+        <section class="slide" data-slide="8" data-track="professional" data-title="Maddocks Questions, SCAT6 &amp; SAC">
+          <div class="slide-header-block">
+            <div class="slide-meta-row">
+              <span class="chip">Slide 09 · Track 2: Professional</span>
+              <span class="chip" data-status="info">Sideline Cognitive &amp; Exertional Testing</span>
+            </div>
+            <h2 class="title-slide">Standard orientation fails—use Maddocks questions, SCAT6/SAC, and exertional trials</h2>
+            <p class="lede">
+              Asking "Who is the president?" or "What day is it?" misses acute concussion. Use sport-specific memory (Maddocks), multimodal SCAT6/SAC, and always challenge asymptomatic athletes with an exertional trial before considering clearance.
+            </p>
+          </div>
+
+          <div class="asymmetric-grid">
+            <div class="wash-panel">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+                <h3 class="subhead">Interactive Maddocks Questions Scorer</h3>
+                <span class="chip" data-status="info" id="maddocks-score-chip">5 / 5 Correct</span>
+              </div>
+              <p class="key-figure-caption">Toggle each question to mark whether the athlete answered accurately during sideline screening (even 1 incorrect response flags cognitive impairment):</p>
+              <div class="step-selector-list" id="maddocks-list">
+                <!-- Populated by JS -->
+              </div>
+              <div class="callout" id="maddocks-result-box" data-status="ok">
+                <strong id="maddocks-result-title">All 5 Maddocks Questions Passed</strong>
+                <span id="maddocks-result-text">Passing Maddocks alone does NOT rule out concussion. Proceed with full SCAT6/SAC, cranial nerves, VOMS, mBESS, and an exertional trial if asymptomatic.</span>
+              </div>
+            </div>
+
+            <div class="wash-panel">
+              <h3 class="subhead">Standardized Tools &amp; Exertional Trial</h3>
+              <div class="status-card">
+                <span class="kicker">SCAT6 vs. SCOAT6</span>
+                <p><strong>SCAT6</strong> (ages ≥13) &amp; <strong>Child SCAT6</strong> (ages 8–12): Acute evaluation within first 72h (up to 1 week). <strong>SCOAT6</strong>: Office follow-up ≥72h and serial tracking.</p>
+              </div>
+              <div class="status-card">
+                <span class="kicker">SAC Diagnostic Performance</span>
+                <p>Orientation, immediate memory, concentration, delayed recall, neurologic screen + amnesia check: <strong>80–94% sensitivity</strong> and <strong>76–91% specificity</strong> vs. preinjury baseline.</p>
+              </div>
+              <div class="status-card" data-status="watch">
+                <span class="kicker">Sideline Exertional Trial (If Resting Exam Normal)</span>
+                <p>Increase heart rate and stress the vestibular system: <strong>20 push-ups → 2–3 short sprints → 15 jumping jacks → figure-eight sprints</strong>. Ask immediately if symptoms are provoked.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 10: TRACK 2.3 VOMS & MBESS -->
+        <section class="slide" data-slide="9" data-track="professional" data-title="VOMS &amp; mBESS Examination">
+          <div class="slide-header-block">
+            <div class="slide-meta-row">
+              <span class="chip">Slide 10 · Track 2: Professional</span>
+              <span class="chip" data-status="ok">90% Diagnostic Accuracy (VOMS)</span>
+            </div>
+            <h2 class="title-slide">VOMS and mBESS uncover vestibular-ocular and postural deficits missed by checklists</h2>
+            <p class="lede">
+              Crucial clinical gap: VOMS is <strong>not</strong> included in SCAT6 or CARE guides, yet clinicians consider it essential—requiring no specialized equipment and distinguishing concussed from healthy athletes with 90% accuracy.
+            </p>
+          </div>
+
+          <div class="two-col-grid">
+            <!-- VOMS Interactive Protocol -->
+            <div class="wash-panel">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+                <h3 class="subhead">VOMS 5-Test Protocol</h3>
+                <span class="chip" data-status="info">Rate 0–10 Baseline First</span>
+              </div>
+              <p class="key-figure-caption">Before starting, rate baseline Headache, Dizziness, Nausea, and Fogginess (0–10). Click each subtest to inspect technique &amp; abnormal thresholds:</p>
+              <div class="step-selector-list" role="tablist" aria-label="VOMS tests">
+                <button type="button" class="step-btn is-selected" onclick="selectVoms(0)"><span class="step-badge">1</span><div><strong>Smooth Pursuits</strong><div class="key-figure-caption">H-test tracking · 20 sec</div></div></button>
+                <button type="button" class="step-btn" onclick="selectVoms(1)"><span class="step-badge">2</span><div><strong>Horizontal &amp; Vertical Saccades</strong><div class="key-figure-caption">Rapid gaze shifts between two targets</div></div></button>
+                <button type="button" class="step-btn" onclick="selectVoms(2)"><span class="step-badge">3</span><div><strong>Convergence &amp; Accommodation</strong><div class="key-figure-caption">Near Point of Convergence (3 trials)</div></div></button>
+                <button type="button" class="step-btn" onclick="selectVoms(3)"><span class="step-badge">4</span><div><strong>Vestibulo-Ocular Reflex (VOR)</strong><div class="key-figure-caption">Horizontal &amp; vertical gaze stability</div></div></button>
+                <button type="button" class="step-btn" onclick="selectVoms(4)"><span class="step-badge">5</span><div><strong>Visual Motion Sensitivity (VMS)</strong><div class="key-figure-caption">Rotational trunk + fixed thumb tracking</div></div></button>
+              </div>
+              <div class="callout" id="voms-detail-box">
+                <strong id="voms-detail-title">1. Smooth Pursuits (H-Pattern)</strong>
+                <span id="voms-detail-text">Hold target 3 ft away; move slowly horizontally and vertically in an H-pattern (~20 sec). Record any ≥2-point symptom increase in headache, dizziness, nausea, or fogginess.</span>
+              </div>
+            </div>
+
+            <!-- mBESS Interactive Error Scorer -->
+            <div class="wash-panel">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+                <h3 class="subhead">mBESS Interactive Error Scorer</h3>
+                <span class="chip" id="mbess-total-chip">Total Errors: 0 / 30</span>
+              </div>
+              <p class="key-figure-caption">3 stances on firm surface, <strong>20 seconds each, eyes closed, hands on iliac crests</strong> (max 10 errors/stance; out of position &gt;5s = max 10). Practice tapping observed errors:</p>
+
+              <div class="card-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+                <div class="status-card" style="padding:var(--space-sm);">
+                  <span class="kicker">Double-Leg</span>
+                  <span class="key-figure-value" style="font-size:1.5rem;" id="mbess-s1">0</span>
+                  <div style="display:flex; gap:4px; margin-top:4px;">
+                    <button type="button" class="btn btn-ghost" style="min-height:44px; padding:4px 10px;" onclick="adjMbess(0, -1)" aria-label="Decrease double-leg errors">−</button>
+                    <button type="button" class="btn btn-secondary" style="min-height:44px; padding:4px 10px;" onclick="adjMbess(0, 1)" aria-label="Increase double-leg errors">+1</button>
+                  </div>
+                </div>
+                <div class="status-card" style="padding:var(--space-sm);">
+                  <span class="kicker">Single-Leg</span>
+                  <span class="key-figure-value" style="font-size:1.5rem;" id="mbess-s2">0</span>
+                  <div style="display:flex; gap:4px; margin-top:4px;">
+                    <button type="button" class="btn btn-ghost" style="min-height:44px; padding:4px 10px;" onclick="adjMbess(1, -1)" aria-label="Decrease single-leg errors">−</button>
+                    <button type="button" class="btn btn-secondary" style="min-height:44px; padding:4px 10px;" onclick="adjMbess(1, 1)" aria-label="Increase single-leg errors">+1</button>
+                  </div>
+                </div>
+                <div class="status-card" style="padding:var(--space-sm);">
+                  <span class="kicker">Tandem</span>
+                  <span class="key-figure-value" style="font-size:1.5rem;" id="mbess-s3">0</span>
+                  <div style="display:flex; gap:4px; margin-top:4px;">
+                    <button type="button" class="btn btn-ghost" style="min-height:44px; padding:4px 10px;" onclick="adjMbess(2, -1)" aria-label="Decrease tandem errors">−</button>
+                    <button type="button" class="btn btn-secondary" style="min-height:44px; padding:4px 10px;" onclick="adjMbess(2, 1)" aria-label="Increase tandem errors">+1</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="status-card" data-status="watch">
+                <span class="kicker">6 Official BESS Error Criteria</span>
+                <ul class="list-clean">
+                  <li>Opening eyes or lifting hands off iliac crests</li>
+                  <li>Stepping, stumbling, or falling</li>
+                  <li>Moving hip into &gt;30° flexion or abduction</li>
+                  <li>Lifting forefoot or heel off testing surface</li>
+                  <li>Remaining out of testing position for &gt;5 seconds</li>
+                </ul>
+              </div>
+              <p class="key-figure-caption"><strong>Alternative:</strong> Complex Tandem Gait (5 steps forward eyes open → 5 closed → 5 backward open → 5 closed) is equally precise without specialized tech.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 11: TRACK 2.4 EARLY SUB-SYMPTOM EXERCISE -->
+        <section class="slide" data-slide="10" data-track="professional" data-title="Early Sub-Symptom Exercise">
+          <div class="slide-header-block">
+            <div class="slide-meta-row">
+              <span class="chip">Slide 11 · Track 2: Professional</span>
+              <span class="chip" data-status="ok">Active Recovery · SMD 0.39 Faster Resolution</span>
+            </div>
+            <h2 class="title-slide">After 24–48 hours of relative rest, prescribe sub-symptom threshold aerobic exercise</h2>
+            <p class="lede">
+              Strict dark-room rest is obsolete and worsens deconditioning and mood. Controlled aerobic activity below the symptom-exacerbation threshold restores autonomic nervous system balance and cerebral blood flow regulation.
+            </p>
+          </div>
+
+          <div class="asymmetric-grid">
+            <div class="wash-panel">
+              <h3 class="subhead">Interactive Sub-Symptom Heart Rate Zone Calculator</h3>
+              <p class="key-figure-caption">Based on the Buffalo Concussion Treadmill / Bike Test (BCTT): enter the heart rate (bpm) at which symptoms first worsened during graded exertion to compute the safe daily aerobic prescription (~80% of threshold HR).</p>
+
+              <div class="field-group">
+                <label class="field-label" for="slider-bctt-hr">Symptom-Exacerbation Threshold Heart Rate (bpm)</label>
+                <div class="range-row">
+                  <input type="range" id="slider-bctt-hr" min="100" max="185" value="145" oninput="syncBcttFromSlider(this.value)">
+                  <input type="number" id="input-bctt-hr" min="100" max="185" value="145" oninput="syncBcttFromNumber(this.value)">
+                </div>
+              </div>
+
+              <div class="card-grid">
+                <div class="status-card" data-status="ok">
+                  <span class="kicker">Prescribed Target HR (80%)</span>
+                  <span class="key-figure-value" id="bctt-target-hr">116 bpm</span>
+                  <span class="key-figure-caption">Target 20 min/day on stationary bike or brisk walking (zero fall/contact risk).</span>
+                </div>
+                <div class="status-card" data-status="alert">
+                  <span class="kicker">Hard Stop Ceiling</span>
+                  <span class="key-figure-value" id="bctt-stop-hr">145 bpm</span>
+                  <span class="key-figure-caption">Stop immediately if symptoms rise &gt;2 points above pre-exercise baseline; retry next day.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="wash-panel">
+              <h3 class="subhead">First 48 Hours &amp; Adjunctive Care</h3>
+              <ul class="list-clean">
+                <li><strong>Relative rest (24–48h):</strong> Light walking and daily activities tolerated; limit screens/crowds initially.</li>
+                <li><strong>Evidence base:</strong> Meta-analysis of 7 RCTs (n=269) showed faster symptom recovery with early sub-symptom aerobic/multimodal exercise (SMD 0.39, 95% CI 0.15–0.63).</li>
+                <li><strong>Sleep hygiene:</strong> Consistent schedule first; melatonin has modest benefit and low risk; <strong>discourage benzodiazepines/sedatives</strong> (impair cognition).</li>
+                <li><strong>Supplements:</strong> Insufficient firm evidence for creatine or DHA/omega-3 to speed recovery—counsel patients that no drug speeds brain healing.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 12: TRACK 2.5 RTL, 6-STAGE RTP & RETIREMENT -->
+        <section class="slide" data-slide="11" data-track="professional" data-title="RTL, 6-Stage RTP &amp; Retirement">
+          <div class="slide-header-block">
+            <div class="slide-meta-row">
+              <span class="chip">Slide 12 · Track 2: Professional</span>
+              <span class="chip" data-status="ok">Amsterdam 2022 Graduated Protocol</span>
+            </div>
+            <h2 class="title-slide">Complete Return-to-Learn first, then advance through the 6-stage Return-to-Play protocol</h2>
+            <p class="lede">
+              Each stage requires a minimum of 24 hours without symptom provocation. Stages 1–3 may begin while mild symptoms remain as active therapy, but <strong>all symptoms must resolve</strong> before Stage 4 (non-contact sport drills) or Stage 5 (contact practice).
+            </p>
+          </div>
+
+          <div class="callout" data-status="info">
+            <strong>Return-to-Learn (RTL) Prerequisite</strong>
+            <span>Return to school after 1–2 days of reasonable rest (rarely &gt;5 days) once able to concentrate for <strong>30–45 minutes</strong>. Provide academic adjustments (nurse breaks, reduced screen load, reduced class time). Full academic return is mandatory before completing Return-to-Play.</span>
+          </div>
+
+          <div class="asymmetric-grid">
+            <div class="wash-panel">
+              <p class="kicker">Interactive 6-Stage Return-to-Play Stepper (≥24h / Stage)</p>
+              <div class="step-selector-list" role="tablist" aria-label="6-stage Return to Play">
+                <button type="button" class="step-btn is-selected" onclick="selectRtpStage(0)"><span class="step-badge">1</span><div><strong>Symptom-Limited Activity</strong><div class="key-figure-caption">Daily activities, light walking (mild symptoms allowed)</div></div></button>
+                <button type="button" class="step-btn" onclick="selectRtpStage(1)"><span class="step-badge">2</span><div><strong>Aerobic Exercise (Light → Moderate)</strong><div class="key-figure-caption">Stationary cycling / walking; no resistance training</div></div></button>
+                <button type="button" class="step-btn" onclick="selectRtpStage(2)"><span class="step-badge">3</span><div><strong>Individual Sport-Specific Exercise</strong><div class="key-figure-caption">Running or skating drills; zero head-impact risk</div></div></button>
+                <button type="button" class="step-btn" onclick="selectRtpStage(3)"><span class="step-badge">4</span><div><strong>Non-Contact Training Drills</strong><div class="key-figure-caption">Requires FULL symptom resolution · passing, resistance</div></div></button>
+                <button type="button" class="step-btn" onclick="selectRtpStage(4)"><span class="step-badge">5</span><div><strong>Full Contact Practice</strong><div class="key-figure-caption">Medical clearance required · normal training</div></div></button>
+                <button type="button" class="step-btn" onclick="selectRtpStage(5)"><span class="step-badge">6</span><div><strong>Return to Full Sport (Game Play)</strong><div class="key-figure-caption">Unrestricted competition</div></div></button>
+              </div>
+            </div>
+
+            <div class="status-card" id="rtp-detail-card">
+              <div class="slide-meta-row">
+                <span class="chip" data-status="info" id="rtp-stage-chip">Stage 1 · Early Active</span>
+              </div>
+              <h3 class="subhead" id="rtp-stage-title">Stage 1: Symptom-Limited Daily Activities</h3>
+              <p id="rtp-stage-desc">Gradual reintroduction of daily activities (schoolwork, brief screen use, light walking) that do not provoke or worsen symptoms beyond mild tolerable levels.</p>
+              <div class="wash-panel" style="padding:var(--space-md);">
+                <strong>Progression &amp; Drop-Back Rule</strong>
+                <span id="rtp-stage-rule">Minimum 24 hours per stage. If symptoms recur or worsen, stop, rest until resolved, drop back to the previous asymptomatic level, and retry after ≥24 hours. Youth (&lt;13 yrs) or prolonged recoveries warrant longer waiting periods (e.g., 1 week/stage).</span>
+              </div>
+              <div class="status-card" data-status="alert">
+                <span class="kicker">When to Consider Retirement / 3–6 Month Removal</span>
+                <p>Initiate retirement counseling and consider <strong>3–6 months removal from contact sport</strong> if: multiple concussions, concussions from progressively lower-impact forces, increasingly severe deficits, prolonged recovery, or complicating conditions (migraine, epilepsy, mood disorder). Document neurodegeneration risk discussions.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 13: TRACK 2.6 PROFESSIONAL CASE LAB & QUIZ -->
+        <section class="slide" data-slide="12" data-track="professional" data-title="Professional Case Lab &amp; Quiz">
+          <div class="slide-header-block">
+            <div class="slide-meta-row">
+              <span class="chip">Slide 13 · Track 2: Clinical Assessment</span>
+              <span class="chip" data-status="ok">Cases + 4-Question Quiz</span>
+            </div>
+            <h2 class="title-slide">Clinical Decision Lab &amp; Professional Knowledge Check</h2>
+            <p class="lede">
+              Test your bedside and sideline judgment on acute disposition, Maddocks/mBESS interpretation, sub-symptom exercise prescription, and RTP regression/retirement decisions.
+            </p>
+          </div>
+
+          <!-- Case Study 3 -->
+          <div class="quiz-card">
+            <div class="slide-meta-row">
+              <span class="chip">Case Study 3 · Sideline Rugby Triage</span>
+            </div>
+            <h3 class="subhead">19-year-old rugby player looks dazed after a tackle; GCS 15, no neck pain</h3>
+            <p>He knows the date and Prime Minister, but cannot recall the current half's score or who scored last, and makes 4 errors during single-leg mBESS. Teammates ask if he can return for the final 10 minutes if he rests on the bench for 5 minutes. What is your immediate management?</p>
+            <div class="option-list" id="case-c3-options">
+              <button type="button" class="option-btn" onclick="answerItem('c3', 0)"><span class="option-letter">A</span><span>Allow return after 5 minutes if he passes an exertional sprint test without headache.</span></button>
+              <button type="button" class="option-btn" onclick="answerItem('c3', 1)"><span class="option-letter">B</span><span>Diagnose suspected concussion (failed Maddocks + balance deficit), remove from play with NO same-day return, complete VOMS/SCAT6 in a quiet area, and arrange 6–8 hours of adult monitoring (no need to wake every 2–3 hours).</span></button>
+              <button type="button" class="option-btn" onclick="answerItem('c3', 2)"><span class="option-letter">C</span><span>Activate immediate ambulance transfer to the ED because he missed two Maddocks questions.</span></button>
+            </div>
+            <div class="feedback-box" id="feedback-c3"></div>
+          </div>
+
+          <!-- Case Study 4 -->
+          <div class="quiz-card">
+            <div class="slide-meta-row">
+              <span class="chip" data-status="alert">Case Study 4 · RTP Regression &amp; Retirement Counseling</span>
+            </div>
+            <h3 class="subhead">17-year-old hockey player develops symptoms in Stage 4 after his 3rd concussion in 14 months</h3>
+            <p>His 3rd concussion occurred from a minor, low-impact board bump and lasted 5 weeks. Now cleared to begin Stage 4 (non-contact drills), he develops a 4/10 headache and dizziness midway through practice. What are the required immediate and long-term actions?</p>
+            <div class="option-list" id="case-c4-options">
+              <button type="button" class="option-btn" onclick="answerItem('c4', 0)"><span class="option-letter">A</span><span>Give ibuprofen so he can finish Stage 4 and advance to Stage 5 tomorrow.</span></button>
+              <button type="button" class="option-btn" onclick="answerItem('c4', 1)"><span class="option-letter">B</span><span>Halt Stage 4 immediately, rest until asymptomatic, drop back to Stage 3 for ≥24 hours, AND initiate a documented conversation regarding 3–6 month removal from contact sport or retirement due to recurrent concussions at a lower-impact threshold.</span></button>
+              <button type="button" class="option-btn" onclick="answerItem('c4', 2)"><span class="option-letter">C</span><span>Restart the protocol from Stage 1 and prescribe a 2-week course of cyclobenzaprine and bed rest.</span></button>
+            </div>
+            <div class="feedback-box" id="feedback-c4"></div>
+          </div>
+
+          <!-- Professional Quiz Q4-Q7 -->
+          <div class="wash-panel">
+            <h3 class="subhead">Professional Track Multiple-Choice Quiz (Questions 4–7)</h3>
+
+            <div class="quiz-card">
+              <p><strong>Q4. Which statement about the Vestibular-Ocular Motor Screening (VOMS) tool is true?</strong></p>
+              <div class="option-list" id="quiz-q4-options">
+                <button type="button" class="option-btn" onclick="answerItem('q4', 0)"><span class="option-letter">A</span><span>It is already embedded inside SCAT6 and requires computerized eye-tracking hardware.</span></button>
+                <button type="button" class="option-btn" onclick="answerItem('q4', 1)"><span class="option-letter">B</span><span>It is NOT included in SCAT6, requires no specialized equipment, and distinguishes concussed from healthy athletes with ~90% accuracy.</span></button>
+                <button type="button" class="option-btn" onclick="answerItem('q4', 2)"><span class="option-letter">C</span><span>It should only be performed after the athlete passes Stage 5 full-contact practice.</span></button>
+              </div>
+              <div class="feedback-box" id="feedback-q4"></div>
+            </div>
+
+            <div class="quiz-card">
+              <p><strong>Q5. During mBESS testing (20 seconds per stance, eyes closed, hands on iliac crests), which action counts as an error?</strong></p>
+              <div class="option-list" id="quiz-q5-options">
+                <button type="button" class="option-btn" onclick="answerItem('q5', 0)"><span class="option-letter">A</span><span>Lifting hands off the iliac crests, opening eyes, or moving the hip into &gt;30° flexion/abduction.</span></button>
+                <button type="button" class="option-btn" onclick="answerItem('q5', 1)"><span class="option-letter">B</span><span>Keeping the non-stance knee flexed at 20° while maintaining balance with hands on hips.</span></button>
+                <button type="button" class="option-btn" onclick="answerItem('q5', 2)"><span class="option-letter">C</span><span>Blinking rapidly while keeping both eyes closed during tandem stance.</span></button>
+              </div>
+              <div class="feedback-box" id="feedback-q5"></div>
+            </div>
+
+            <div class="quiz-card">
+              <p><strong>Q6. What is the evidence-based role of early sub-symptom threshold aerobic exercise following SRC?</strong></p>
+              <div class="option-list" id="quiz-q6-options">
+                <button type="button" class="option-btn" onclick="answerItem('q6', 0)"><span class="option-letter">A</span><span>Athletes must remain completely symptom-free in strict bed rest before walking or stationary cycling.</span></button>
+                <button type="button" class="option-btn" onclick="answerItem('q6', 1)"><span class="option-letter">B</span><span>After 24–48h of relative rest, sub-symptom aerobic activity accelerates recovery (meta-analysis SMD 0.39) and helps restore autonomic nervous system regulation.</span></button>
+                <button type="button" class="option-btn" onclick="answerItem('q6', 2)"><span class="option-letter">C</span><span>High-intensity sprinting and contact drills should start on day 2 regardless of symptom scores.</span></button>
+              </div>
+              <div class="feedback-box" id="feedback-q6"></div>
+            </div>
+
+            <div class="quiz-card">
+              <p><strong>Q7. Which condition is mandatory before an adolescent athlete advances to Stage 4 (non-contact sport drills) and full RTP?</strong></p>
+              <div class="option-list" id="quiz-q7-options">
+                <button type="button" class="option-btn" onclick="answerItem('q7', 0)"><span class="option-letter">A</span><span>Successful Return-to-Learn (school), complete resolution of concussion symptoms off concussion medications, normal neuro exam, and baseline balance/cognition.</span></button>
+                <button type="button" class="option-btn" onclick="answerItem('q7', 1)"><span class="option-letter">B</span><span>A negative repeat head MRI and 14 days of preventive benzodiazepine sleep therapy.</span></button>
+                <button type="button" class="option-btn" onclick="answerItem('q7', 2)"><span class="option-letter">C</span><span>Passing the Maddocks questions alone after 48 hours of ibuprofen prophylaxis.</span></button>
+              </div>
+              <div class="feedback-box" id="feedback-q7"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Persistent Slide Footer Controls -->
+        <div class="slide-footer">
+          <button type="button" class="btn btn-secondary" id="btn-prev-slide" onclick="navigateRelative(-1)">
+            <i data-lucide="chevron-left" width="18" height="18" aria-hidden="true"></i>
+            <span id="prev-slide-label">Previous</span>
+          </button>
+          <span class="kicker" id="footer-keyboard-hint">Use ← / → arrow keys or Slide Map to jump</span>
+          <button type="button" class="btn btn-primary" id="btn-next-slide" onclick="navigateRelative(1)">
+            <span id="next-slide-label">Next: Neurometabolic Cascade</span>
+            <i data-lucide="chevron-right" width="18" height="18" aria-hidden="true"></i>
+          </button>
+        </div>
+      </main>
+
+      <footer class="sources-note">
+        <strong>Evidence Sources:</strong> Synthesized from UpToDate clinical references on Acute Mild Traumatic Brain Injury in Adults, Sideline Evaluation of Concussion, Clinic-Based Evaluation &amp; Management of Sports-Related Concussion, Pediatric/Adolescent Concussion, Postconcussion Syndrome, the 6th International Conference on Concussion in Sport (Amsterdam 2022 Consensus Statement, SCAT6/SCOAT6), and two cross-sectional studies of young community athletes in Medan, North Sumatra, Indonesia (Siahaan et al., Universitas Sumatera Utara).
+      </footer>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // --- Slide Metadata ---
+    const SLIDES_META = [
+      { id: 0, track: `gateway`, short: `01 Intro`, title: `Overview & Learning Tracks` },
+      { id: 1, track: `academic`, short: `02 Cascade`, title: `Neurometabolic Cascade` },
+      { id: 2, track: `academic`, short: `03 Domains`, title: `8 Clinical Symptom Domains` },
+      { id: 3, track: `academic`, short: `04 Imaging`, title: `Neuroimaging Decision Rules` },
+      { id: 4, track: `academic`, short: `05 Medan`, title: `Medan Community Athlete Study` },
+      { id: 5, track: `academic`, short: `06 Sequelae`, title: `Long-Term Sequelae (PCS, SIS, CTE)` },
+      { id: 6, track: `academic`, short: `07 Lab 1`, title: `Academic Case Lab & Quiz` },
+      { id: 7, track: `professional`, short: `08 Triage`, title: `Sideline Triage & Red Flags` },
+      { id: 8, track: `professional`, short: `09 Maddocks`, title: `Maddocks Questions, SCAT6 & SAC` },
+      { id: 9, track: `professional`, short: `10 VOMS/BESS`, title: `VOMS & mBESS Examination` },
+      { id: 10, track: `professional`, short: `11 Exercise`, title: `Early Sub-Symptom Exercise` },
+      { id: 11, track: `professional`, short: `12 RTL/RTP`, title: `RTL, 6-Stage RTP & Retirement` },
+      { id: 12, track: `professional`, short: `13 Lab 2`, title: `Professional Case Lab & Quiz` }
+    ];
+
+    const CASCADE_PHASES = [
+      {
+        chip: `Phase 1 Active`,
+        x: 65,
+        w: 115,
+        title: `Phase 1: Axonal Shear & Neuronal Depolarization`,
+        text: `Rotational acceleration shears axonal membranes, opening Na⁺/K⁺ channels. Massive K⁺ efflux and Na⁺/Ca²⁺ influx trigger calcium-dependent release of excitatory glutamate, causing spreading depression-like neuronal suppression.`
+      },
+      {
+        chip: `Phase 2 Active`,
+        x: 180,
+        w: 120,
+        title: `Phase 2: ATP Energy Crisis & Hyperglycolysis`,
+        text: `Sodium-potassium pumps work aggressively to restore ionic homeostasis, consuming vast ATP derived from glucose. Accelerated glycolysis drives local lactic acid accumulation while neurons remain functionally suppressed.`
+      },
+      {
+        chip: `Phase 3 Active`,
+        x: 300,
+        w: 165,
+        title: `Phase 3: Cerebral Blood Flow (CBF) Supply–Demand Mismatch`,
+        text: `Concomitantly, cerebral blood flow drops for days to weeks after injury—starving neurons of glucose delivery precisely when ATP demand peaks. This mismatch underlies cognitive slowing and acute symptoms.`
+      },
+      {
+        chip: `Phase 4 Active`,
+        x: 465,
+        w: 140,
+        title: `Phase 4: Metabolic Vulnerability & Impact Density`,
+        text: `Until ionic balance and CBF normalize, the brain enters a window of heightened vulnerability. Repeated blows within 24–48 hours ("impact density") lower the concussion threshold and compound cellular stress.`
+      }
+    ];
+
+    const DOMAINS_DATA = [
+      {
+        chip: `Domain 01 · Cognitive`,
+        title: `Cognitive & Amnestic Dysfunction`,
+        symptoms: `Feeling mentally foggy or slow, disorientation, slowed reaction time, word-finding difficulty, concentration loss, and retrograde or anterograde amnesia.`,
+        pearl: `Post-traumatic amnesia occurs in 2–30% of concussions (anterograde more common than retrograde; both together in ~11%). Look for repetitive questioning. Avoid leading questions that create a false "post-event information effect".`
+      },
+      {
+        chip: `Domain 02 · Headache & Migraine`,
+        title: `Post-Traumatic Headache & Migraine Phenotype`,
+        symptoms: `Headache (pulsatile/migraine-like or tension-type), exacerbated by cognitive or physical exertion; acute headache correlates with cognitive impairment.`,
+        pearl: `Use short-term OTC analgesics (acetaminophen) as needed; avoid prolonged daily NSAIDs to prevent medication-overuse rebound headaches. Distinguish new post-traumatic headache from pre-existing migraine.`
+      },
+      {
+        chip: `Domain 03 · Ocular / Visual`,
+        title: `Ocular Motor & Visual Dysfunction`,
+        symptoms: `Blurred vision, double vision (diplopia), photophobia, eye strain with reading/screens, convergence insufficiency, and accommodative deficits.`,
+        pearl: `Targeted vergence/accommodative therapy speeds recovery in concussion-related convergence insufficiency. Screen with smooth pursuits, saccades, and 3 trials of near-point convergence on VOMS.`
+      },
+      {
+        chip: `Domain 04 · Vestibular`,
+        title: `Vestibular & Gaze-Stability Impairment`,
+        symptoms: `Dizziness, vertigo, imbalance, motion sensitivity, and unsteadiness in busy visual environments.`,
+        pearl: `An on-field complaint of dizziness is among the strongest predictors of protracted recovery. Assess via VOR gaze stability, visual motion sensitivity (VMS), and mBESS/tandem gait; refer for vestibular physical therapy.`
+      },
+      {
+        chip: `Domain 05 · Mood / Emotional`,
+        title: `Mood, Affective & Behavioral Changes`,
+        symptoms: `Irritability, sadness, anxiety, nervousness, emotional lability, or atypical crying/laughter out of character for the athlete.`,
+        pearl: `Question teammates, coaches, or family to detect baseline mood shifts. Screen pre-existing depression (a known predictor of prolonged recovery) and avoid prolonged strict isolation that worsens depressive symptoms.`
+      },
+      {
+        chip: `Domain 06 · Sleep-Wake`,
+        title: `Sleep-Wake Disruption`,
+        symptoms: `Drowsiness, somnolence acutely; difficulty falling asleep, fragmented sleep, or sleeping more than usual during recovery.`,
+        pearl: `Start with structured sleep hygiene and normalized daily schedules via controlled exercise. Melatonin has modest benefit and high tolerability; strictly avoid benzodiazepines and sedative-hypnotics that impair cognition.`
+      },
+      {
+        chip: `Domain 07 · Autonomic (ANS)`,
+        title: `Autonomic Nervous System Dysfunction`,
+        symptoms: `Exercise intolerance, lightheadedness, fatigue, altered heart rate and blood pressure responses to exertion due to impaired cerebrovascular regulation.`,
+        pearl: `Graduated, symptom-monitored sub-symptom aerobic exercise (guided by BCTT or Buffalo Bike Test) restores sympathetic–parasympathetic balance and normalizes cerebral blood flow regulation.`
+      },
+      {
+        chip: `Domain 08 · Cervicogenic / Physical`,
+        title: `Cervicogenic & Somatic Manifestations`,
+        symptoms: `Neck pain, stiffness, nausea, vomiting, phonophobia, and fatigue. Cervical strain frequently coexists with or mimics physiologic concussion.`,
+        pearl: `Always exclude cervical spine fracture or SCIWORA (numbness, tingling, transient paralysis) first. Cervicovestibular rehabilitation improves outcomes when cervical dysfunction accompanies concussion.`
+      }
+    ];
+
+    const MADDOCKS_QUESTIONS = [
+      `What venue/field are we at today?`,
+      `Which half (or period/quarter) is it right now?`,
+      `Who scored last in this game?`,
+      `What team did you play last week (or last game)?`,
+      `Did your team win the last game?`
+    ];
+
+    const VOMS_TESTS = [
+      {
+        title: `1. Smooth Pursuits (H-Pattern, ~20 sec)`,
+        text: `Hold a target 3 feet from the athlete and move it smoothly horizontally and vertically in an H-pattern (~20 seconds). Record any ≥2-point symptom increase (headache, dizziness, nausea, fogginess) compared with pre-test baseline.`
+      },
+      {
+        title: `2. Horizontal & Vertical Saccades`,
+        text: `Ask the athlete to move their eyes rapidly between two stationary targets held 3 feet apart horizontally, then vertically (10 repetitions each). Note slow initiation, overshoot, or symptom provocation.`
+      },
+      {
+        title: `3. Accommodation & Near Point of Convergence (3 Trials)`,
+        text: `Move a small target slowly toward the bridge of the nose until the athlete reports double vision or outward eye drift occurs. Repeat 3 trials; abnormal if average distance is >5–6 cm or provokes symptoms.`
+      },
+      {
+        title: `4. Vestibulo-Ocular Reflex (VOR — Horizontal & Vertical)`,
+        text: `While focusing on a stationary thumb at arm's length, the athlete rotates their head horizontally (±20° at ~180 bpm) 10 times, then pitches vertically 10 times. Assess gaze stability and symptom provocation.`
+      },
+      {
+        title: `5. Visual Motion Sensitivity (VMS)`,
+        text: `Standing with feet shoulder-width apart, the athlete holds an arm straight out, focuses on their thumb, and rotates head, eyes, and trunk together 80° side-to-side (5 cycles). Sensitivity or dizziness indicates visual-vestibular mismatch.`
+      }
+    ];
+
+    const RTP_STAGES = [
+      {
+        chip: `Stage 1 · Early Active (Mild Symptoms OK)`,
+        title: `Stage 1: Symptom-Limited Daily Activities`,
+        desc: `Reintroduce daily home and school activities plus light walking that do not significantly worsen symptoms. Avoid screen overload and fall/head-impact risks.`,
+        rule: `Minimum 24 hours. Stages 1–3 may commence while mild symptoms are present as therapeutic active recovery, provided exertion does not exacerbate symptoms.`
+      },
+      {
+        chip: `Stage 2 · Aerobic Conditioning (Mild Symptoms OK)`,
+        title: `Stage 2: Light-to-Moderate Aerobic Exercise`,
+        desc: `Stationary cycling, walking, or light jogging at ~55–70% max HR (or sub-symptom threshold HR from BCTT). No resistance training or head-impact risk.`,
+        rule: `Minimum 24 hours. Monitor HR and symptoms during and after exercise. If symptoms worsen, stop and drop back to Stage 1 for ≥24 hours.`
+      },
+      {
+        chip: `Stage 3 · Sport-Specific Drills (Mild Symptoms OK)`,
+        title: `Stage 3: Individual Sport-Specific Exercise`,
+        desc: `Running, skating, or agility drills tailored to the sport without any partner drills, body contact, or projectile collision risk.`,
+        rule: `Minimum 24 hours. Goal is adding movement and coordination challenge safely. Must be completely symptom-free before advancing to Stage 4.`
+      },
+      {
+        chip: `Stage 4 · Full Symptom Resolution Required`,
+        title: `Stage 4: Non-Contact Training Drills`,
+        desc: `Progressive resistance training, complex team passing drills, and higher cognitive load. ALL concussion symptoms must be completely resolved off concussion medications before starting Stage 4.`,
+        rule: `Minimum 24 hours. Requires completion of Return-to-Learn (school) and baseline neurocognitive/balance performance.`
+      },
+      {
+        chip: `Stage 5 · Medical Clearance Required`,
+        title: `Stage 5: Full Contact Practice`,
+        desc: `Following formal medical clearance by an experienced clinician, resume normal full-contact training and scrimmage to restore confidence and verify tolerance.`,
+        rule: `Minimum 24 hours (longer for athletes <13 years or prolonged recovery—consider 1 week per stage in high-risk youth).`
+      },
+      {
+        chip: `Stage 6 · Unrestricted Competition`,
+        title: `Stage 6: Return to Full Sport (Game Play)`,
+        desc: `Normal competitive match play with continued surveillance for any delayed or recurrent symptoms.`,
+        rule: `If any symptoms return at any stage, cease play immediately, rest until asymptomatic, and undergo medical re-evaluation.`
+      }
+    ];
+
+    const ASSESSMENT_ITEMS = {
+      c1: {
+        type: `case`,
+        correct: 1,
+        ok: `Correct. In the Medan community athlete study (excluding recent <3 mo impacts), somatic–sensory symptoms correlated strongly with current DASS-21 distress (+1.80 pts per 10-pt DASS-21 rise), whereas adjusted differences by lifetime injury history were small (+0.26 pts). Clinicians should use structured OSU TBI-ID questioning to record unmonitored combat exposure while also evaluating and treating psychological distress.`,
+        wrong: `Review the Medan community athlete findings: without a recent (<3 month) symptomatic head impact, nonspecific somatic–sensory complaints track closely with current DASS-21 psychological distress rather than proving delayed hemorrhage or acute concussion—yet combat exposure and lifetime history still merit structured documentation.`
+      },
+      c2: {
+        type: `case`,
+        correct: 1,
+        ok: `Correct. A GCS of 15 without LOC does NOT exclude intracranial injury when high-risk features exist. Vomiting ≥2 times triggers CCHR High-Risk (and NOC/NICE), and >30 minutes of retrograde amnesia triggers CCHR Medium-Risk—making immediate non-contrast head CT mandatory.`,
+        wrong: `Not safe. Even with GCS 15 and no LOC, vomiting ≥2 episodes (CCHR High-Risk) and retrograde amnesia >30 minutes (CCHR Medium-Risk) require an immediate non-contrast head CT. MRI is not the primary acute emergency test for hemorrhage.`
+      },
+      q1: {
+        type: `quiz`,
+        correct: 0,
+        ok: `Correct. Massive K⁺ efflux and Na⁺/Ca²⁺ influx force Na⁺/K⁺-ATPase pumps into overdrive, triggering hyperglycolysis and local lactic acid buildup precisely while cerebral blood flow decreases—creating an acute glucose/ATP supply–demand mismatch.`,
+        wrong: `Incorrect. Concussion causes an acute hypoperfusion (decreased CBF) coupled with hyperglycolytic ATP demand to power Na⁺/K⁺-ATPase ion pumps, resulting in local lactic acid accumulation.`
+      },
+      q2: {
+        type: `quiz`,
+        correct: 1,
+        ok: `Correct. Approximately 90% of sports concussions occur without loss of consciousness, and delayed recognition/continued play prolongs recovery by 3–5 days. Anterograde amnesia is more common than retrograde amnesia.`,
+        wrong: `Incorrect. Roughly 90% of sports concussions occur WITHOUT loss of consciousness, anterograde amnesia is more common than retrograde, and continuing to play delays recovery by 3–5 days.`
+      },
+      q3: {
+        type: `quiz`,
+        correct: 1,
+        ok: `Correct. Each 10-point higher DASS-21 score corresponded to a +1.80-point higher 2-week somatic–sensory score (95% CI 1.17–2.43), while adjusted differences by lifetime head injury history were imprecise (+0.95 before and +0.26 after distress adjustment).`,
+        wrong: `Incorrect. In the Medan study (n=102), DASS-21 psychological distress showed a consistent +1.80-point slope per 10 points across all athletes, whereas lifetime injury history differences were uncertain.`
+      },
+      c3: {
+        type: `case`,
+        correct: 1,
+        ok: `Correct. Failing Maddocks questions and showing 4 mBESS errors establishes a preliminary concussion diagnosis—mandating immediate removal with NO same-day return to play ("when in doubt, sit them out"). Without red flags, ED transfer is unnecessary; monitor with a responsible adult for 6–8 hours without waking every 2–3 hours.`,
+        wrong: `Incorrect. A concussed athlete must NEVER return to play the same day regardless of exertional testing or resting minutes. Conversely, without red flags (LOC >1 min, C-spine signs, seizure, skull fracture, or acute worsening), ambulance ED transfer is not indicated.`
+      },
+      c4: {
+        type: `case`,
+        correct: 1,
+        ok: `Correct. Symptom recurrence during Stage 4 requires immediate cessation, rest until asymptomatic, and dropping back to Stage 3 for ≥24 hours. Moreover, 3 concussions in 14 months occurring at progressively lower-impact thresholds with 5-week recovery warrants a documented counseling discussion on 3–6 month removal or retirement.`,
+        wrong: `Incorrect. Never mask symptoms with NSAIDs to advance stages, and avoid sedating muscle relaxants or strict bed rest. He must drop back to Stage 3 after resting, AND his recurrent low-impact concussions trigger guidelines for prolonged removal (3–6 months) or retirement discussion.`
+      },
+      q4: {
+        type: `quiz`,
+        correct: 1,
+        ok: `Correct. VOMS is omitted from SCAT6/CARE guides, requires no specialized hardware, and distinguishes concussed from healthy athletes with ~90% accuracy across smooth pursuits, saccades, convergence, VOR, and VMS.`,
+        wrong: `Incorrect. VOMS is NOT built into SCAT6, requires no specialized eye-tracking equipment, and achieves ~90% accuracy for acute and subacute evaluation.`
+      },
+      q5: {
+        type: `quiz`,
+        correct: 0,
+        ok: `Correct. Official BESS/mBESS errors include opening eyes, lifting hands off iliac crests, stumbling/stepping, >30° hip flexion or abduction, lifting heel/forefoot, or remaining out of position >5 seconds.`,
+        wrong: `Incorrect. Official BESS/mBESS errors track opening eyes, lifting hands off the iliac crests, stumbling, >30° hip flexion/abduction, lifting heel/forefoot, or being out of stance >5 seconds.`
+      },
+      q6: {
+        type: `quiz`,
+        correct: 1,
+        ok: `Correct. After 24–48 hours of relative rest, sub-symptom threshold aerobic exercise accelerates recovery (meta-analysis SMD 0.39) and restores autonomic nervous system and cerebral blood flow regulation.`,
+        wrong: `Incorrect. Strict prolonged bed rest delays recovery and worsens mood, while premature intense/contact exertion exacerbates ANS dysfunction. Early sub-symptom aerobic exercise is recommended after 24–48h of relative rest.`
+      },
+      q7: {
+        type: `quiz`,
+        correct: 0,
+        ok: `Correct. Return-to-Learn (school), complete symptom resolution off concussion medications, a normal neurologic exam, and baseline balance/cognitive scores are all required before advancing through high-intensity Stage 4–6 return-to-play.`,
+        wrong: `Incorrect. Stage 4 and full RTP require successful return to school, full symptom resolution off concussion medications, a normal neuro exam, and return to baseline balance/cognition—never mask symptoms with NSAIDs or sedatives.`
+      }
+    };
+
+    // --- Application State ---
+    let appState = {
+      currentSlide: 0,
+      trackFilter: `all`,
+      visitedSlides: [0],
+      cascadePhase: 0,
+      selectedDomain: 0,
+      imagingChecks: [],
+      medanView: `exposure`,
+      triageChecks: [],
+      maddocksCorrect: [true, true, true, true, true],
+      vomsIndex: 0,
+      mbessErrors: [0, 0, 0],
+      bcttThresholdHr: 145,
+      rtpStage: 0,
+      answers: {}
+    };
+
+    // --- State Persistence Helper ---
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Non-fatal in preview environments
+      }
+    }
+
+    // --- Initialization ---
+    async function initDeck() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        }
+      } catch (err) {
+        // Fallback to default state
+      }
+
+      buildSlideIndexDrawer();
+      buildMaddocksList();
+      applySavedSelections();
+      setTrackFilter(appState.trackFilter || `all`, true);
+      goToSlide(appState.currentSlide || 0, true);
+      selectCascadePhase(appState.cascadePhase || 0, true);
+      selectDomain(appState.selectedDomain || 0, true);
+      setMedanView(appState.medanView || `exposure`, true);
+      selectVoms(appState.vomsIndex || 0, true);
+      selectRtpStage(appState.rtpStage || 0, true);
+      renderMbessDisplay();
+      updateBcttDisplay(appState.bcttThresholdHr || 145);
+      restoreQuizAndCases();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    // --- Navigation & Track Filtering ---
+    function getVisibleSlideIds() {
+      if (appState.trackFilter === `academic`) {
+        return SLIDES_META.filter(function(s) { return s.track === `gateway` || s.track === `academic`; }).map(function(s) { return s.id; });
+      }
+      if (appState.trackFilter === `professional`) {
+        return SLIDES_META.filter(function(s) { return s.track === `gateway` || s.track === `professional`; }).map(function(s) { return s.id; });
+      }
+      return SLIDES_META.map(function(s) { return s.id; });
+    }
+
+    function setTrackFilter(track, skipSave) {
+      appState.trackFilter = track;
+      const tabs = document.querySelectorAll(`.track-tab[data-track]`);
+      tabs.forEach(function(tab) {
+        tab.setAttribute(`aria-pressed`, tab.dataset.track === track ? `true` : `false`);
+      });
+
+      const visibleIds = getVisibleSlideIds();
+      if (visibleIds.indexOf(appState.currentSlide) === -1 && visibleIds.length > 0) {
+        goToSlide(visibleIds[0], true);
+      } else {
+        renderSlidePills();
+        updateFooterNav();
+      }
+      if (!skipSave) saveState();
+    }
+
+    function enterTrack(track, startSlideId) {
+      setTrackFilter(track, true);
+      goToSlide(startSlideId);
+    }
+
+    function goToSlide(slideId, skipSave) {
+      const clamped = Math.max(0, Math.min(SLIDES_META.length - 1, slideId));
+      appState.currentSlide = clamped;
+      if (appState.visitedSlides.indexOf(clamped) === -1) {
+        appState.visitedSlides.push(clamped);
+      }
+
+      const slides = document.querySelectorAll(`.slide`);
+      slides.forEach(function(el) {
+        const sid = parseInt(el.dataset.slide, 10);
+        if (sid === clamped) {
+          el.classList.add(`is-active`);
+        } else {
+          el.classList.remove(`is-active`);
+        }
+      });
+
+      renderSlidePills();
+      updateSlideIndexActive();
+      updateFooterNav();
+      updateProgressMeta();
+
+      const stage = document.getElementById(`slide-stage`);
+      if (stage && !skipSave) {
+        stage.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+      }
+      if (!skipSave) saveState();
+    }
+
+    function navigateRelative(delta) {
+      const visibleIds = getVisibleSlideIds();
+      const idx = visibleIds.indexOf(appState.currentSlide);
+      const nextIdx = idx + delta;
+      if (nextIdx >= 0 && nextIdx < visibleIds.length) {
+        goToSlide(visibleIds[nextIdx]);
+      }
+    }
+
+    function renderSlidePills() {
+      const rail = document.getElementById(`slide-pills-rail`);
+      if (!rail) return;
+      const visibleIds = getVisibleSlideIds();
+      let html = ``;
+      SLIDES_META.forEach(function(meta) {
+        const isVisible = visibleIds.indexOf(meta.id) !== -1;
+        const isActive = meta.id === appState.currentSlide;
+        const isVisited = appState.visitedSlides.indexOf(meta.id) !== -1;
+        const cls = [
+          `slide-pill`,
+          isActive ? `is-active` : ``,
+          isVisited && !isActive ? `is-visited` : ``,
+          !isVisible ? `is-hidden-by-track` : ``
+        ].filter(Boolean).join(` `);
+        html += `<button type="button" class="${cls}" onclick="goToSlide(${meta.id})" aria-current="${isActive ? `step` : `false`}">${meta.short}</button>`;
+      });
+      rail.innerHTML = html;
+    }
+
+    function buildSlideIndexDrawer() {
+      const gGateway = document.getElementById(`index-group-gateway`);
+      const gAcad = document.getElementById(`index-group-academic`);
+      const gProf = document.getElementById(`index-group-professional`);
+      if (!gGateway || !gAcad || !gProf) return;
+
+      function makeCard(meta) {
+        return `<button type="button" class="index-item" data-index-slide="${meta.id}" onclick="jumpFromIndex(${meta.id})">
+          <span class="index-item-num">Slide ${String(meta.id + 1).padStart(2, `0`)}</span>
+          <span class="index-item-title">${meta.title}</span>
+        </button>`;
+      }
+
+      gGateway.innerHTML = SLIDES_META.filter(function(s) { return s.track === `gateway`; }).map(makeCard).join(``);
+      gAcad.innerHTML = SLIDES_META.filter(function(s) { return s.track === `academic`; }).map(makeCard).join(``);
+      gProf.innerHTML = SLIDES_META.filter(function(s) { return s.track === `professional`; }).map(makeCard).join(``);
+    }
+
+    function updateSlideIndexActive() {
+      const items = document.querySelectorAll(`.index-item[data-index-slide]`);
+      items.forEach(function(item) {
+        const sid = parseInt(item.dataset.indexSlide, 10);
+        if (sid === appState.currentSlide) {
+          item.classList.add(`is-active`);
+        } else {
+          item.classList.remove(`is-active`);
+        }
+      });
+    }
+
+    function toggleSlideIndex() {
+      const drawer = document.getElementById(`slide-index-drawer`);
+      const btn = document.getElementById(`btn-toggle-index`);
+      if (!drawer || !btn) return;
+      const open = drawer.classList.toggle(`is-open`);
+      btn.setAttribute(`aria-expanded`, open ? `true` : `false`);
+    }
+
+    function jumpFromIndex(slideId) {
+      const meta = SLIDES_META[slideId];
+      if (meta && appState.trackFilter !== `all` && meta.track !== `gateway` && meta.track !== appState.trackFilter) {
+        setTrackFilter(`all`, true);
+      }
+      goToSlide(slideId);
+      const drawer = document.getElementById(`slide-index-drawer`);
+      const btn = document.getElementById(`btn-toggle-index`);
+      if (drawer) drawer.classList.remove(`is-open`);
+      if (btn) btn.setAttribute(`aria-expanded`, `false`);
+    }
+
+    function updateFooterNav() {
+      const visibleIds = getVisibleSlideIds();
+      const idx = visibleIds.indexOf(appState.currentSlide);
+      const prevBtn = document.getElementById(`btn-prev-slide`);
+      const nextBtn = document.getElementById(`btn-next-slide`);
+      const prevLabel = document.getElementById(`prev-slide-label`);
+      const nextLabel = document.getElementById(`next-slide-label`);
+
+      if (prevBtn && prevLabel) {
+        if (idx > 0) {
+          prevBtn.disabled = false;
+          prevLabel.textContent = `Prev: ${SLIDES_META[visibleIds[idx - 1]].title}`;
+        } else {
+          prevBtn.disabled = true;
+          prevLabel.textContent = `Start of Track`;
+        }
+      }
+
+      if (nextBtn && nextLabel) {
+        if (idx >= 0 && idx < visibleIds.length - 1) {
+          nextBtn.disabled = false;
+          nextLabel.textContent = `Next: ${SLIDES_META[visibleIds[idx + 1]].title}`;
+        } else {
+          nextBtn.disabled = true;
+          nextLabel.textContent = `End of Track`;
+        }
+      }
+    }
+
+    function updateProgressMeta() {
+      const visibleIds = getVisibleSlideIds();
+      const idx = Math.max(0, visibleIds.indexOf(appState.currentSlide));
+      const badge = document.getElementById(`slide-counter-badge`);
+      const fill = document.getElementById(`deck-progress-fill`);
+      if (badge) {
+        badge.textContent = `Slide ${idx + 1} of ${visibleIds.length}`;
+      }
+      if (fill) {
+        const pct = Math.round(((idx + 1) / visibleIds.length) * 100);
+        fill.style.width = `${pct}%`;
+      }
+    }
+
+    // --- Slide 2: Neurometabolic Cascade ---
+    function selectCascadePhase(index, skipSave) {
+      appState.cascadePhase = index;
+      const phase = CASCADE_PHASES[index] || CASCADE_PHASES[0];
+      const slideEl = document.querySelector(`.slide[data-slide="1"]`);
+      if (slideEl) {
+        const btns = slideEl.querySelectorAll(`.step-btn`);
+        btns.forEach(function(b, i) {
+          const active = i === index;
+          b.classList.toggle(`is-selected`, active);
+          b.setAttribute(`aria-selected`, active ? `true` : `false`);
+        });
+      }
+      const band = document.getElementById(`cascade-highlight-band`);
+      const chip = document.getElementById(`cascade-phase-chip`);
+      const title = document.getElementById(`cascade-detail-title`);
+      const text = document.getElementById(`cascade-detail-text`);
+      if (band) {
+        band.setAttribute(`x`, String(phase.x));
+        band.setAttribute(`width`, String(phase.w));
+      }
+      if (chip) chip.textContent = phase.chip;
+      if (title) title.textContent = phase.title;
+      if (text) text.textContent = phase.text;
+      if (!skipSave) saveState();
+    }
+
+    // --- Slide 3: 8 Domains ---
+    function selectDomain(index, skipSave) {
+      appState.selectedDomain = index;
+      const data = DOMAINS_DATA[index] || DOMAINS_DATA[0];
+      const slideEl = document.querySelector(`.slide[data-slide="2"]`);
+      if (slideEl) {
+        const btns = slideEl.querySelectorAll(`.domain-btn`);
+        btns.forEach(function(b, i) {
+          b.setAttribute(`aria-pressed`, i === index ? `true` : `false`);
+        });
+      }
+      const chip = document.getElementById(`domain-chip`);
+      const title = document.getElementById(`domain-title`);
+      const sym = document.getElementById(`domain-symptoms`);
+      const pearl = document.getElementById(`domain-pearl`);
+      if (chip) chip.textContent = data.chip;
+      if (title) title.textContent = data.title;
+      if (sym) sym.textContent = data.symptoms;
+      if (pearl) pearl.textContent = data.pearl;
+      if (!skipSave) saveState();
+    }
+
+    // --- Slide 4: Neuroimaging Rules ---
+    function evaluateImagingRules(skipSave) {
+      const container = document.getElementById(`imaging-checklist`);
+      if (!container) return;
+      const checked = Array.from(container.querySelectorAll(`input[type="checkbox"]:checked`)).map(function(c) { return c.value; });
+      appState.imagingChecks = checked;
+
+      const card = document.getElementById(`imaging-verdict-card`);
+      const chip = document.getElementById(`imaging-verdict-chip`);
+      const title = document.getElementById(`imaging-verdict-title`);
+      const text = document.getElementById(`imaging-verdict-text`);
+      if (!card || !chip || !title || !text) return;
+
+      const highCchr = checked.filter(function(v) { return [`gcs_lt15_2h`, `skull_fx`, `vomit_2`, `age_65`].indexOf(v) !== -1; });
+      const medCchr = checked.filter(function(v) { return [`amnesia_30`, `dangerous_mech`].indexOf(v) !== -1; });
+      const nocNice = checked.filter(function(v) { return [`noc_intox_clavicle`, `focal_coag_seizure`].indexOf(v) !== -1; });
+
+      if (highCchr.length > 0 || nocNice.indexOf(`focal_coag_seizure`) !== -1) {
+        card.setAttribute(`data-status`, `alert`);
+        chip.setAttribute(`data-status`, `alert`);
+        chip.textContent = `Urgent Non-Contrast Head CT Indicated`;
+        title.textContent = `High-Risk Intracranial / Neurosurgical Trigger Present`;
+        text.textContent = `CCHR High-Risk or NICE/NEXUS II urgent features detected. Perform immediate non-contrast head CT (add CTA head/neck if non-contrast suggests vascular injury) and request neurosurgical/neurologic evaluation for abnormal findings.`;
+      } else if (medCchr.length > 0 || nocNice.length > 0) {
+        card.setAttribute(`data-status`, `watch`);
+        chip.setAttribute(`data-status`, `watch`);
+        chip.textContent = `Head CT Indicated (Medium-Risk CCHR / NOC)`;
+        title.textContent = `Non-Contrast Head CT Recommended Under Conservative Combined Criteria`;
+        text.textContent = `Medium-risk CCHR (>30 min retrograde amnesia or dangerous mechanism) or NOC features (headache, intoxication, supraclavicular trauma with LOC) prioritize high sensitivity to avoid missing clinically important CT lesions.`;
+      } else {
+        card.setAttribute(`data-status`, `ok`);
+        chip.setAttribute(`data-status`, `neutral`);
+        chip.textContent = `No CT Triggers Selected`;
+        title.textContent = `Non-Contrast Head CT Not Immediately Indicated by Selected Criteria`;
+        text.textContent = `In an alert patient (GCS 15) with no risk factors above, observation and standardized concussion evaluation are appropriate. Select any clinical finding above to test rule triggers.`;
+      }
+      if (!skipSave) saveState();
+    }
+
+    function clearImagingChecklist() {
+      const container = document.getElementById(`imaging-checklist`);
+      if (!container) return;
+      container.querySelectorAll(`input[type="checkbox"]`).forEach(function(cb) { cb.checked = false; });
+      evaluateImagingRules();
+    }
+
+    // --- Slide 5: Medan View Toggle ---
+    function setMedanView(view, skipSave) {
+      appState.medanView = view;
+      const vExp = document.getElementById(`medan-view-exposure`);
+      const vDass = document.getElementById(`medan-view-dass`);
+      const bExp = document.getElementById(`medan-btn-exposure`);
+      const bDass = document.getElementById(`medan-btn-dass`);
+      const title = document.getElementById(`medan-viz-title`);
+
+      if (vExp) vExp.style.display = view === `exposure` ? `grid` : `none`;
+      if (vDass) vDass.style.display = view === `dass` ? `grid` : `none`;
+      if (bExp) bExp.setAttribute(`aria-pressed`, view === `exposure` ? `true` : `false`);
+      if (bDass) bDass.setAttribute(`aria-pressed`, view === `dass` ? `true` : `false`);
+      if (title) {
+        title.textContent = view === `exposure`
+          ? `Exposure vs. Lifetime Injury Events Across Sport Groups`
+          : `Item-Level Somatic–Sensory Correlations with DASS-21 Distress`;
+      }
+      if (!skipSave) saveState();
+    }
+
+    // --- Slide 8: Sideline Triage ---
+    function evaluateTriage(skipSave) {
+      const container = document.getElementById(`triage-checklist`);
+      if (!container) return;
+      const checked = Array.from(container.querySelectorAll(`input[type="checkbox"]:checked`)).map(function(c) { return c.value; });
+      appState.triageChecks = checked;
+
+      const box = document.getElementById(`triage-verdict-box`);
+      const title = document.getElementById(`triage-verdict-title`);
+      const text = document.getElementById(`triage-verdict-text`);
+      if (!box || !title || !text) return;
+
+      const redFlags = checked.filter(function(v) { return v !== `concussion_only`; });
+      if (redFlags.length > 0) {
+        box.setAttribute(`data-status`, `alert`);
+        title.textContent = `EMERGENCY: Immediate Ambulance Transfer to ED`;
+        text.textContent = `Red flag detected (${redFlags.length} indicator${redFlags.length > 1 ? `s` : ``}). Immobilize/restrict cervical spine motion if spinal concern or numbness/tingling is present, follow standard trauma primary survey, and transport immediately to the Emergency Department.`;
+      } else if (checked.indexOf(`concussion_only`) !== -1) {
+        box.setAttribute(`data-status`, `ok`);
+        title.textContent = `Sideline Concussion Protocol (No ED Ambulance Needed)`;
+        text.textContent = `Remove athlete from play immediately (NO same-day return). Move to a quiet locker room or tunnel for a ≥10-minute systematic SCAT6, Maddocks, VOMS, and mBESS evaluation. Arrange 6–8 hours of adult monitoring.`;
+      } else {
+        box.removeAttribute(`data-status`);
+        title.textContent = `Select acute on-field findings above to generate triage action`;
+        text.textContent = `Remember: if concussion is even suspected ("when in doubt, sit them out"), no same-day return to play is allowed.`;
+      }
+      if (!skipSave) saveState();
+    }
+
+    function clearTriageChecklist() {
+      const container = document.getElementById(`triage-checklist`);
+      if (!container) return;
+      container.querySelectorAll(`input[type="checkbox"]`).forEach(function(cb) { cb.checked = false; });
+      evaluateTriage();
+    }
+
+    // --- Slide 9: Maddocks Questions ---
+    function buildMaddocksList() {
+      const list = document.getElementById(`maddocks-list`);
+      if (!list) return;
+      let html = ``;
+      MADDOCKS_QUESTIONS.forEach(function(q, idx) {
+        const isCorrect = appState.maddocksCorrect[idx] !== false;
+        html += `<button type="button" class="step-btn ${isCorrect ? `is-selected` : ``}" onclick="toggleMaddocks(${idx})">
+          <span class="step-badge">${isCorrect ? `✓` : `✕`}</span>
+          <div>
+            <strong>${q}</strong>
+            <div class="key-figure-caption">${isCorrect ? `Answered accurately (tap to simulate missed recall)` : `Missed / Incorrect answer (tap to mark accurate)`}</div>
+          </div>
+        </button>`;
+      });
+      list.innerHTML = html;
+      updateMaddocksSummary();
+    }
+
+    function toggleMaddocks(idx) {
+      appState.maddocksCorrect[idx] = !appState.maddocksCorrect[idx];
+      buildMaddocksList();
+      saveState();
+    }
+
+    function updateMaddocksSummary() {
+      const score = appState.maddocksCorrect.filter(Boolean).length;
+      const chip = document.getElementById(`maddocks-score-chip`);
+      const box = document.getElementById(`maddocks-result-box`);
+      const title = document.getElementById(`maddocks-result-title`);
+      const text = document.getElementById(`maddocks-result-text`);
+      if (!chip || !box || !title || !text) return;
+
+      chip.textContent = `${score} / 5 Correct`;
+      if (score < 5) {
+        chip.setAttribute(`data-status`, `alert`);
+        box.setAttribute(`data-status`, `alert`);
+        title.textContent = `Maddocks Failed (${5 - score} Missed) — Suspected Concussion`;
+        text.textContent = `Any impaired sport-specific recall indicates acute neurologic dysfunction. Remove from play immediately with NO same-day return and perform full SCAT6, VOMS, and mBESS.`;
+      } else {
+        chip.setAttribute(`data-status`, `info`);
+        box.setAttribute(`data-status`, `ok`);
+        title.textContent = `All 5 Maddocks Questions Passed`;
+        text.textContent = `Passing Maddocks alone does NOT rule out concussion. Proceed with full SCAT6/SAC, cranial nerves, VOMS, mBESS, and an exertional trial if asymptomatic.`;
+      }
+    }
+
+    // --- Slide 10: VOMS & mBESS ---
+    function selectVoms(index, skipSave) {
+      appState.vomsIndex = index;
+      const item = VOMS_TESTS[index] || VOMS_TESTS[0];
+      const slideEl = document.querySelector(`.slide[data-slide="9"]`);
+      if (slideEl) {
+        const btns = slideEl.querySelectorAll(`.step-btn`);
+        btns.forEach(function(b, i) { b.classList.toggle(`is-selected`, i === index); });
+      }
+      const title = document.getElementById(`voms-detail-title`);
+      const text = document.getElementById(`voms-detail-text`);
+      if (title) title.textContent = item.title;
+      if (text) text.textContent = item.text;
+      if (!skipSave) saveState();
+    }
+
+    function adjMbess(stanceIdx, delta) {
+      const current = appState.mbessErrors[stanceIdx] || 0;
+      appState.mbessErrors[stanceIdx] = Math.max(0, Math.min(10, current + delta));
+      renderMbessDisplay();
+      saveState();
+    }
+
+    function renderMbessDisplay() {
+      const s1 = document.getElementById(`mbess-s1`);
+      const s2 = document.getElementById(`mbess-s2`);
+      const s3 = document.getElementById(`mbess-s3`);
+      const chip = document.getElementById(`mbess-total-chip`);
+      const vals = appState.mbessErrors;
+      const total = vals[0] + vals[1] + vals[2];
+      if (s1) s1.textContent = String(vals[0]);
+      if (s2) s2.textContent = String(vals[1]);
+      if (s3) s3.textContent = String(vals[2]);
+      if (chip) {
+        chip.textContent = `Total Errors: ${total} / 30`;
+        chip.setAttribute(`data-status`, total >= 5 ? `alert` : (total > 0 ? `watch` : `neutral`));
+      }
+    }
+
+    // --- Slide 11: BCTT Dual-Input Sync ---
+    function syncBcttFromSlider(val) {
+      const num = parseInt(val, 10);
+      if (isNaN(num)) return;
+      const inputEl = document.getElementById(`input-bctt-hr`);
+      if (inputEl) inputEl.value = String(num);
+      updateBcttDisplay(num);
+      appState.bcttThresholdHr = num;
+      saveState();
+    }
+
+    function syncBcttFromNumber(val) {
+      let num = parseInt(val, 10);
+      if (isNaN(num)) return;
+      num = Math.max(100, Math.min(185, num));
+      const sliderEl = document.getElementById(`slider-bctt-hr`);
+      if (sliderEl) sliderEl.value = String(num);
+      updateBcttDisplay(num);
+      appState.bcttThresholdHr = num;
+      saveState();
+    }
+
+    function updateBcttDisplay(thresholdHr) {
+      const target = Math.round(thresholdHr * 0.80);
+      const tEl = document.getElementById(`bctt-target-hr`);
+      const sEl = document.getElementById(`bctt-stop-hr`);
+      const sliderEl = document.getElementById(`slider-bctt-hr`);
+      const inputEl = document.getElementById(`input-bctt-hr`);
+      if (tEl) tEl.textContent = `${target} bpm`;
+      if (sEl) sEl.textContent = `${thresholdHr} bpm`;
+      if (sliderEl && String(sliderEl.value) !== String(thresholdHr)) sliderEl.value = String(thresholdHr);
+      if (inputEl && String(inputEl.value) !== String(thresholdHr)) inputEl.value = String(thresholdHr);
+    }
+
+    // --- Slide 12: 6-Stage RTP ---
+    function selectRtpStage(index, skipSave) {
+      appState.rtpStage = index;
+      const st = RTP_STAGES[index] || RTP_STAGES[0];
+      const slideEl = document.querySelector(`.slide[data-slide="11"]`);
+      if (slideEl) {
+        const btns = slideEl.querySelectorAll(`.step-btn`);
+        btns.forEach(function(b, i) { b.classList.toggle(`is-selected`, i === index); });
+      }
+      const chip = document.getElementById(`rtp-stage-chip`);
+      const title = document.getElementById(`rtp-stage-title`);
+      const desc = document.getElementById(`rtp-stage-desc`);
+      const rule = document.getElementById(`rtp-stage-rule`);
+      if (chip) {
+        chip.textContent = st.chip;
+        chip.setAttribute(`data-status`, index >= 3 ? `ok` : `info`);
+      }
+      if (title) title.textContent = st.title;
+      if (desc) desc.textContent = st.desc;
+      if (rule) rule.textContent = st.rule;
+      if (!skipSave) saveState();
+    }
+
+    // --- Case Studies & Quizzes ---
+    function answerItem(itemId, choiceIdx, skipSave) {
+      const item = ASSESSMENT_ITEMS[itemId];
+      if (!item) return;
+      appState.answers[itemId] = choiceIdx;
+
+      const containerId = item.type === `case` ? `case-${itemId}-options` : `quiz-${itemId}-options`;
+      const container = document.getElementById(containerId);
+      const fb = document.getElementById(`feedback-${itemId}`);
+      if (container) {
+        const btns = container.querySelectorAll(`.option-btn`);
+        btns.forEach(function(btn, idx) {
+          btn.classList.remove(`is-correct`, `is-wrong`);
+          if (idx === item.correct) {
+            btn.classList.add(`is-correct`);
+          } else if (idx === choiceIdx && choiceIdx !== item.correct) {
+            btn.classList.add(`is-wrong`);
+          }
+        });
+      }
+      if (fb) {
+        const isRight = choiceIdx === item.correct;
+        fb.classList.remove(`is-ok`, `is-alert`);
+        fb.classList.add(`is-visible`, isRight ? `is-ok` : `is-alert`);
+        fb.innerHTML = `<strong>${isRight ? `Correct` : `Review Rationale`}</strong><span>${isRight ? item.ok : item.wrong}</span>`;
+      }
+      updateQuizScoreBadge();
+      if (!skipSave) saveState();
+    }
+
+    function updateQuizScoreBadge() {
+      const quizIds = [`q1`, `q2`, `q3`, `q4`, `q5`, `q6`, `q7`];
+      let correctCount = 0;
+      quizIds.forEach(function(qid) {
+        if (appState.answers[qid] === ASSESSMENT_ITEMS[qid].correct) {
+          correctCount += 1;
+        }
+      });
+      const badge = document.getElementById(`quiz-score-badge`);
+      if (badge) {
+        badge.textContent = `Quiz: ${correctCount} / 7`;
+        badge.setAttribute(`data-status`, correctCount === 7 ? `ok` : (correctCount > 0 ? `info` : `neutral`));
+      }
+    }
+
+    function applySavedSelections() {
+      const imgBox = document.getElementById(`imaging-checklist`);
+      if (imgBox && Array.isArray(appState.imagingChecks)) {
+        imgBox.querySelectorAll(`input[type="checkbox"]`).forEach(function(cb) {
+          cb.checked = appState.imagingChecks.indexOf(cb.value) !== -1;
+        });
+        evaluateImagingRules(true);
+      }
+      const triBox = document.getElementById(`triage-checklist`);
+      if (triBox && Array.isArray(appState.triageChecks)) {
+        triBox.querySelectorAll(`input[type="checkbox"]`).forEach(function(cb) {
+          cb.checked = appState.triageChecks.indexOf(cb.value) !== -1;
+        });
+        evaluateTriage(true);
+      }
+    }
+
+    function restoreQuizAndCases() {
+      Object.keys(appState.answers).forEach(function(itemId) {
+        const val = appState.answers[itemId];
+        if (typeof val === `number`) {
+          answerItem(itemId, val, true);
+        }
+      });
+      updateQuizScoreBadge();
+    }
+
+    // --- Two-Step Inline Reset ---
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `Confirm Reset?`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            const s = btn.querySelector(`span`);
+            if (s) s.textContent = `Reset Progress`;
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      const span = btn.querySelector(`span`);
+      if (span) span.textContent = `Reset Progress`;
+
+      appState = {
+        currentSlide: 0,
+        trackFilter: `all`,
+        visitedSlides: [0],
+        cascadePhase: 0,
+        selectedDomain: 0,
+        imagingChecks: [],
+        medanView: `exposure`,
+        triageChecks: [],
+        maddocksCorrect: [true, true, true, true, true],
+        vomsIndex: 0,
+        mbessErrors: [0, 0, 0],
+        bcttThresholdHr: 145,
+        rtpStage: 0,
+        answers: {}
+      };
+
+      document.querySelectorAll(`.option-btn`).forEach(function(b) { b.classList.remove(`is-correct`, `is-wrong`); });
+      document.querySelectorAll(`.feedback-box`).forEach(function(f) { f.classList.remove(`is-visible`, `is-ok`, `is-alert`); f.innerHTML = ``; });
+      clearImagingChecklist();
+      clearTriageChecklist();
+      buildMaddocksList();
+      renderMbessDisplay();
+      updateBcttDisplay(145);
+      selectCascadePhase(0, true);
+      selectDomain(0, true);
+      setMedanView(`exposure`, true);
+      selectVoms(0, true);
+      selectRtpStage(0, true);
+      setTrackFilter(`all`, true);
+      goToSlide(0, true);
+      updateQuizScoreBadge();
+      saveState();
+    }
+
+    // --- Export Study Summary ---
+    function exportSummary() {
+      const quizIds = [`q1`, `q2`, `q3`, `q4`, `q5`, `q6`, `q7`];
+      let quizCorrect = 0;
+      quizIds.forEach(function(q) { if (appState.answers[q] === ASSESSMENT_ITEMS[q].correct) quizCorrect += 1; });
+
+      const caseIds = [`c1`, `c2`, `c3`, `c4`];
+      let caseCorrect = 0;
+      caseIds.forEach(function(c) { if (appState.answers[c] === ASSESSMENT_ITEMS[c].correct) caseCorrect += 1; });
+
+      const lines = [
+        `Sports-Related Concussion (SRC) Evaluation — Study Progress Summary`,
+        `================================================================`,
+        `Slides Visited: ${appState.visitedSlides.length} / ${SLIDES_META.length}`,
+        `Multiple-Choice Quiz Score: ${quizCorrect} / 7`,
+        `Clinical Case Studies Correct: ${caseCorrect} / 4`,
+        `Sub-Symptom Exercise Calculator (80% BCTT Target): ${Math.round(appState.bcttThresholdHr * 0.8)} bpm (Threshold: ${appState.bcttThresholdHr} bpm)`,
+        ``,
+        `Core Takeaways:`,
+        `- Track 1 (Academic): Rotational shear -> K+ efflux / Na+/Ca2+ influx -> hyperglycolysis & lactic acid -> CBF mismatch.`,
+        `- Medan Study (n=102): Combat athletes averaged 4 impacts/session (88.2% >=1); DASS-21 distress strongly tracked somatic-sensory score (+1.80/10 pts).`,
+        `- Track 2 (Professional): Rule out ED red flags -> quiet-area SCAT6/Maddocks + VOMS (90% accuracy) + mBESS -> 24-48h relative rest -> early sub-symptom aerobic exercise -> RTL before 6-stage RTP (no same-day RTP).`
+      ];
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `src-evaluation-notes.txt`
+        });
+      }
+    }
+
+    // --- Keyboard Navigation ---
+    document.addEventListener(`keydown`, function(e) {
+      if (e.target && (e.target.tagName === `INPUT` || e.target.tagName === `TEXTAREA` || e.target.tagName === `SELECT`)) return;
+      if (e.key === `ArrowRight`) {
+        navigateRelative(1);
+      } else if (e.key === `ArrowLeft`) {
+        navigateRelative(-1);
+      }
+    });
+
+    // Boot
+    window.addEventListener(`DOMContentLoaded`, initDeck);
+  </script>
+</body>
+</html>
